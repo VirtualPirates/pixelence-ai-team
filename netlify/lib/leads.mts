@@ -42,11 +42,13 @@ export async function searchLeads(opts: { location: string; tags: [string, strin
   const g = await geocode(opts.location);
   const { pre, f } = areaFilter(g);
   const body = tags.map(([k, v]) => `nwr["${k}"="${v}"]${f};`).join("\n");
-  const q = `[out:json][timeout:25];${pre}(\n${body}\n);out center 600;`;
+  const q = `[out:json][timeout:15];${pre}(\n${body}\n);out center 600;`;
   let j: any = null, lastErr = "";
+  const t0 = Date.now();
   for (const url of OVERPASS) {
+    if (Date.now() - t0 > 40000) break;
     try {
-      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(q) });
+      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(18000) });
       const txt = await r.text();
       if (r.ok && txt.trim().startsWith("{")) { j = JSON.parse(txt); break; }
       // Overpass sends an HTML/XML page on errors: pull out the readable message
