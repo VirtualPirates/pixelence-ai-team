@@ -39,6 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .item{display:flex;gap:12px;align-items:center;padding:10px 14px;width:100%;text-align:left;min-height:68px;border-bottom:1px solid var(--line)}
 .item:hover{background:var(--hover)}.item.on{background:var(--act)}
 .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px}
+.av img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}.av.pic{background:transparent!important;padding:0}
 .meta{flex:1;overflow:hidden}
 .meta b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .meta span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -356,6 +357,13 @@ async function loadServer(){
 
 
 /* list */
+const BUILTIN_AV = new Set(["manager","sales","client","pm","strategy","social","copy","design","video","ads","seo","web","influencer","email","report","finance","hr"]);
+function avSrc(b){
+  if(b.id==="team") return "/logo.svg";
+  if(BUILTIN_AV.has(b.id)) return "/avatars/"+b.id+".svg";
+  return "https://api.dicebear.com/9.x/notionists/svg?seed="+encodeURIComponent(b.id)+"&radius=50&backgroundColor="+String(b.c||"#00a884").slice(1)+"33";
+}
+const avImg = b=>`<img src="${esc(avSrc(b))}" alt="" loading="lazy" onerror="this.remove()">`;
 function lastLine(id){
   const m=(state.chats[id]||[]).slice(-1)[0];
   if(!m) return byId[id].role;
@@ -367,7 +375,7 @@ function renderList(){
   $("count").textContent = (ALL.length-1)+" bots, 1 team group";
   $("list").innerHTML = ALL.filter(b=>!q||(b.name+" "+b.role).toLowerCase().includes(q)).map(b=>`
     <button class="item${cur===b.id?" on":""}" data-id="${b.id}">
-      <span class="av" style="background:${b.c}">${esc(b.i)}</span>
+      <span class="av pic" style="background:${b.c}">${avImg(b)}</span>
       <span class="meta"><b>${esc(b.name)}</b><span>${esc(lastLine(b.id))}</span></span>
       ${b.id==="team"?'<span class="tag">Group</span>':`<span class="lv lv-${lvOf(b.id)}">${LV[lvOf(b.id)]}</span>`}
     </button>`).join("");
@@ -377,7 +385,7 @@ function renderList(){
 function open(id){
   cur=id; const b=byId[id];
   $("chead").hidden=false; $("comp").hidden=false;
-  $("hav").textContent=b.i; $("hav").style.background=b.c;
+  $("hav").innerHTML=avImg(b); $("hav").className="av pic"; $("hav").style.background=b.c;
   $("hname").textContent=b.name; $("hrole").textContent=b.role+(id==="team"?"":" · "+LV[lvOf(id)]);
   $("promptBtn").hidden = id==="team"; $("brainBtn").hidden = id==="team"; $("delBtn").hidden = !b.custom;
   $("app").classList.add("chat");
@@ -391,7 +399,7 @@ function bubble(m){
 function renderMsgs(){
   const msgs=state.chats[cur]||[], b=byId[cur];
   if(!msgs.length){
-    $("msgs").innerHTML=`<div class="empty"><div class="av" style="background:${b.c}">${esc(b.i)}</div><h2>${esc(b.name)}</h2><p>${cur==="team"?"Yahan bada kaam likho. Manager bot use tasks mein todega aur sahi bots apna kaam karke denge.":esc(b.role)+". Neeche se koi idea chuno ya apna kaam likho."}</p><div class="chips">${b.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("")}</div></div>`;
+    $("msgs").innerHTML=`<div class="empty"><div class="av pic" style="background:${b.c}">${avImg(b)}</div><h2>${esc(b.name)}</h2><p>${cur==="team"?"Yahan bada kaam likho. Manager bot use tasks mein todega aur sahi bots apna kaam karke denge.":esc(b.role)+". Neeche se koi idea chuno ya apna kaam likho."}</p><div class="chips">${b.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("")}</div></div>`;
     return;
   }
   $("msgs").innerHTML=`<div class="day">Saari chats hamesha save rehti hain. Har bot roz raat inse seekhta hai.</div>`+msgs.map(bubble).join("");
