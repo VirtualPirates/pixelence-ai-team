@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 
-export const store = () => getStore({ name: "pixelence-team", consistency: "strong" });
+export const store = () => getStore({ name: "pixelence-team-v2", consistency: "strong" });
 
 export const env = (k: string): string | undefined => {
   try { return (globalThis as any).Netlify?.env?.get(k) ?? process.env[k]; } catch { return process.env[k]; }

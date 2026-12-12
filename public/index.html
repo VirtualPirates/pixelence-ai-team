@@ -259,7 +259,7 @@ const CAP = 80;
 
 let state = {chats:{}, prompts:{}, agency:"", custom:[], levels:{}};
 let cur = null, busy = false, mode = null;
-let PASS = ""; try{PASS=localStorage.getItem("pxt-pass")||""}catch(e){}
+let PASS = ""; try{localStorage.removeItem("pxt-pass");localStorage.removeItem("pxt-state-v1")}catch(e){}
 
 const $ = s=>document.getElementById(s);
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -326,7 +326,7 @@ async function askJSON(botId, messages){
 }
 
 /* storage */
-const LS = "pxt-state-v1";
+const LS = "pxt-state-v2";
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s)state={chats:s.chats||{},prompts:s.prompts||{},agency:s.agency||"",custom:Array.isArray(s.custom)?s.custom:[],levels:s.levels||{}}}catch(e){}rebuild()}
 const pending = {};
