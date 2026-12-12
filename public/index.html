@@ -142,18 +142,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   </div>
 </div>
 <div class="toast" id="toast"></div>
-<style>
-.login{position:fixed;inset:0;background:#008069;display:none;place-items:center;z-index:30;padding:20px}
-.login.open{display:grid}
-.login form{background:var(--panel);border-radius:14px;padding:28px 24px;width:min(380px,100%);text-align:center}
-.login .logo{width:64px;height:64px;font-size:26px;margin:0 auto 12px}
-.login h2{margin:0 0 6px;font-size:24px}
-.login p{color:var(--mute);margin:0 0 16px;font-size:14px}
-.login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;background:var(--panel);margin-bottom:12px}
-.login .btn{width:100%}
-.login .err{color:#dc2626;min-height:20px;font-size:14px;margin:0 0 8px}
-</style>
-<div class="login" id="login"><form id="loginForm"><div class="logo">P</div><h2>Pixelence AI Team</h2><p>Apna app password daalo</p><input id="passInp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="loginErr"></div><button class="btn pri" type="submit">Open</button></form></div>
+
 
 <script>
 {
@@ -309,7 +298,6 @@ async function api(path, opts={}){
   let r;
   try{ r = await fetch(path,{...opts,headers:{"content-type":"application/json","x-pass":PASS}}) }
   catch(e){ throw {code:"network",message:"Internet connection check karo."} }
-  if(r.status===401){ showLogin("Password galat hai"); throw {code:"auth",message:"Password galat hai."} }
   if(!r.ok){ let t=""; try{t=(await r.json()).error}catch(e){} throw {code:r.status===429?"rate_limited":"server",message:t||("Server error "+r.status)} }
   return r;
 }
@@ -359,14 +347,6 @@ async function loadServer(){
   saveLocal(); renderList(); if(cur&&byId[cur]) renderMsgs();
 }
 
-/* login */
-function showLogin(err){ $("login").classList.add("open"); $("loginErr").textContent=err||""; $("passInp").focus() }
-$("loginForm").addEventListener("submit",async e=>{
-  e.preventDefault(); PASS=$("passInp").value.trim(); if(!PASS) return;
-  $("loginErr").textContent="Check ho raha hai...";
-  try{ await loadServer(); try{localStorage.setItem("pxt-pass",PASS)}catch(err){} $("login").classList.remove("open"); toast("Welcome Utkarsh") }
-  catch(err){ if(err.code!=="auth") $("loginErr").textContent=err.message||"Error" }
-});
 
 /* list */
 function lastLine(id){
@@ -626,7 +606,7 @@ $("msave").addEventListener("click",async()=>{
 
 /* boot */
 loadLocal(); renderList();
-loadServer().catch(e=>{ if(e.code!=="auth") toast("Offline: purani chats dikha raha hoon") });
+loadServer().catch(()=>toast("Offline: purani chats dikha raha hoon"));
 if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
 }
 </script>
