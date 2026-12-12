@@ -1,7 +1,7 @@
 import { store } from "./common.mts";
 
 const UA = "PixelenceCrew/1.0 (lead finder; contact: utkarsh.trakoraaiindia@gmail.com)";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 
 export type Lead = {
   id: string; name: string; category: string; phone: string; email: string; website: string;
@@ -42,13 +42,13 @@ export async function searchLeads(opts: { location: string; tags: [string, strin
   const g = await geocode(opts.location);
   const { pre, f } = areaFilter(g);
   const body = tags.map(([k, v]) => `nwr["${k}"="${v}"]${f};`).join("\n");
-  const q = `[out:json][timeout:15];${pre}(\n${body}\n);out center 600;`;
+  const q = `[out:json][timeout:10];${pre}(\n${body}\n);out center 600;`;
   let j: any = null, lastErr = "";
   const t0 = Date.now();
   for (const url of OVERPASS) {
-    if (Date.now() - t0 > 40000) break;
+    if (Date.now() - t0 > 22000) break;
     try {
-      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(18000) });
+      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(q), signal: AbortSignal.timeout(11000) });
       const txt = await r.text();
       if (r.ok && txt.trim().startsWith("{")) { j = JSON.parse(txt); break; }
       // Overpass sends an HTML/XML page on errors: pull out the readable message
@@ -57,7 +57,12 @@ export async function searchLeads(opts: { location: string; tags: [string, strin
       console.log("overpass", url, lastErr);
     } catch (e: any) { lastErr = e.message; }
   }
-  if (!j) throw new Error("Map data abhi nahi mila. Thodi der baad try karo. (Detail: " + lastErr + ")");
+  if (!j) {
+    // Overpass busy: fall back to the Nominatim search server (also OpenStreetMap data)
+    const leads = await nominatimLeads(opts.category, opts.location, tags, g, opts.limit);
+    if (leads.length) return { area: clean(g.display_name, 160), total: leads.length, leads, source: "nominatim" };
+    throw new Error("Map servers abhi busy hain aur backup search mein bhi kuch nahi mila. 2-3 minute baad try karo. (Detail: " + lastErr + ")");
+  }
   const seen = new Set<string>();
   const leads: Lead[] = [];
   for (const el of j.elements || []) {
@@ -85,6 +90,51 @@ export async function searchLeads(opts: { location: string; tags: [string, strin
   // contact details first
   leads.sort((a, b) => Number(!!b.phone || !!b.email) - Number(!!a.phone || !!a.email));
   return { area: clean(g.display_name, 160), total: leads.length, leads };
+}
+
+function toLead(id: string, name: string, t: any, addr: string, lat: number, lon: number, category: string): Lead {
+  const phone = phoneOf(t);
+  return {
+    id, name, category, phone,
+    email: clean(t.email || t["contact:email"], 120),
+    website: clean(t.website || t["contact:website"], 200),
+    instagram: clean(t["contact:instagram"], 200),
+    address: clean(addr, 200), lat, lon,
+    maps: lat ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}%20${lat},${lon}` : "",
+    whatsapp: phone ? waLink(phone) : "",
+  };
+}
+
+async function nominatimLeads(category: string, location: string, tags: [string, string][], g: any, limit: number): Promise<Lead[]> {
+  const words = new Set<string>([category, ...tags.map((t) => String(t[1]).replace(/_/g, " "))].map((w) => w.trim()).filter(Boolean));
+  const out: Lead[] = [];
+  const seen = new Set<string>();
+  const bb = (g.boundingbox || []).map(Number); // [south, north, west, east]
+  let viewbox = "";
+  if (bb.length === 4) {
+    const pad = 0.03;
+    viewbox = `&viewbox=${bb[2] - pad},${bb[1] + pad},${bb[3] + pad},${bb[0] - pad}`;
+  }
+  for (const w of [...words].slice(0, 4)) {
+    if (out.length >= limit) break;
+    const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=40&countrycodes=in&addressdetails=1&extratags=1${viewbox}&q=${encodeURIComponent(w + " in " + location)}`;
+    try {
+      const r = await fetch(u, { headers: { "user-agent": UA, "accept-language": "en" }, signal: AbortSignal.timeout(9000) });
+      if (!r.ok) continue;
+      const arr: any[] = await r.json();
+      for (const it of arr) {
+        const name = clean(it.name || String(it.display_name || "").split(",")[0], 120);
+        if (!name || seen.has(name.toLowerCase())) continue;
+        seen.add(name.toLowerCase());
+        const a = it.address || {};
+        const addr = [a.house_number, a.road, a.suburb || a.neighbourhood, a.city || a.town || a.state_district, a.postcode].filter(Boolean).join(", ");
+        out.push(toLead((it.osm_type || "x")[0] + it.osm_id, name, it.extratags || {}, addr, Number(it.lat), Number(it.lon), category));
+      }
+    } catch {}
+    await new Promise((r) => setTimeout(r, 1100)); // Nominatim allows ~1 request per second
+  }
+  out.sort((a, b) => Number(!!b.phone || !!b.email) - Number(!!a.phone || !!a.email));
+  return out;
 }
 
 export async function markSeen(ids: string[]) {
