@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixelence AI Team</title>
+<meta name="theme-color" content="#008069">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f0f2f5,#0b141a);--panel:light-dark(#fff,#111b21);--head:light-dark(#f0f2f5,#202c33);--ink:light-dark(#111b21,#e9edef);--mute:light-dark(#667781,#8696a0);--line:light-dark(#e9edef,#222d34);--green:#00a884;--chat:light-dark(#efeae2,#0b141a);--in:light-dark(#fff,#202c33);--out:light-dark(#d9fdd3,#005c4b);--hover:light-dark(#f5f6f6,#202c33);--act:light-dark(#f0f2f5,#2a3942)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);height:100dvh;max-width:1600px;margin:0 auto;background:var(--panel)}
+.side{display:flex;flex-direction:column;border-right:1px solid var(--line);height:100dvh}
+.sidehead{background:var(--head);padding:12px 16px;display:flex;align-items:center;gap:10px;min-height:60px}
+.sidehead h1{font-size:19px;margin:0;flex:1;line-height:1.1}
+.sidehead small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.search{padding:8px 12px;border-bottom:1px solid var(--line)}
+.search input{width:100%;border:0;background:var(--head);border-radius:8px;padding:9px 14px;font-size:16px}
+.list{overflow-y:auto;flex:1}
+.item{display:flex;gap:12px;align-items:center;padding:10px 14px;width:100%;text-align:left;min-height:68px;border-bottom:1px solid var(--line)}
+.item:hover{background:var(--hover)}.item.on{background:var(--act)}
+.av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:600;font-size:15px}
+.meta{flex:1;overflow:hidden}
+.meta b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta span{display:block;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;background:var(--green);color:#fff;border-radius:10px;padding:1px 8px;flex:none}
+.lv{font-size:11px;border-radius:10px;padding:1px 8px;flex:none;border:1px solid var(--line);color:var(--mute)}.lv-senior{color:#fff;background:#4f46e5;border-color:#4f46e5}.lv-intern{color:#b45309;border-color:#f59e0b}
+.iconbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.iconbtn:hover{background:var(--act)}
+.iconbtn svg{width:22px;height:22px;fill:currentColor}
+</style>
+<div class="app" id="app">
+<aside class="side" id="side">
+  <div class="sidehead">
+    <div class="logo">P</div>
+    <h1>Pixelence AI Team<small id="count">17 bots, 1 team group</small></h1>
+    <button class="iconbtn" id="agencyBtn" title="Agency details" aria-label="Agency details"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63-2-3.46-2.49 1a7.3 7.3 0 0 0-1.69-.98L14.97 3h-4l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1-2 3.46L6.52 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66 2 3.46 2.49-1.01c.52.4 1.08.73 1.69.98l.38 2.65h4l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1.01 2-3.46-2.1-1.66z"/></svg></button>
+  </div>
+  <div class="search"><input id="q" type="search" placeholder="Search bots" aria-label="Search bots"></div>
+  <div class="list" id="list"></div>
+</aside>
+
+<style>
+.main{display:flex;flex-direction:column;height:100dvh;background:var(--chat);position:relative}
+.main::before{content:"";position:absolute;inset:0;opacity:.05;background-image:radial-gradient(currentColor 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.chead{background:var(--head);display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:60px;position:relative;z-index:1}
+.chead .meta b{font-size:16px}
+.back{display:none}
+.msgs{flex:1;overflow-y:auto;padding:18px 6%;position:relative;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:min(78%,720px);padding:7px 10px 18px;border-radius:8px;background:var(--in);box-shadow:0 1px .5px rgba(11,20,26,.13);position:relative;align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--out)}
+.msg .who{font-size:13px;font-weight:600;margin-bottom:2px}
+.msg .time{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--mute)}
+.msg .cp{position:absolute;left:8px;bottom:2px;font-size:11px;color:var(--mute);padding:0 4px;opacity:.8}
+.msg .cp:hover{color:var(--green)}
+.msg p{margin:0 0 6px}.msg p:last-child{margin:0}
+.msg h3,.msg h4{margin:8px 0 4px;font-size:15px}
+.msg ul,.msg ol{margin:4px 0 6px;padding-left:20px}
+.msg pre{background:light-dark(#f4f4f4,#111b21);padding:8px;border-radius:6px;overflow-x:auto;font-size:13px}
+.msg code{font-size:13px;background:light-dark(#f0f0f0,#111b21);padding:1px 4px;border-radius:4px}
+.msg.err{background:light-dark(#fde8e8,#3b1d1d)}
+.typing{color:var(--mute);font-style:italic}
+.day{align-self:center;background:var(--panel);color:var(--mute);font-size:12px;padding:5px 12px;border-radius:8px;margin:6px 0;box-shadow:0 1px .5px rgba(11,20,26,.13);text-align:center;max-width:90%}
+.empty{margin:auto;text-align:center;max-width:520px;padding:20px;position:relative}
+.empty .av{width:84px;height:84px;font-size:28px;margin:0 auto 12px}
+.empty h2{margin:0 0 6px;font-size:24px;line-height:1.15}
+.empty p{color:var(--mute);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 14px;font-size:14px;text-align:left;min-height:40px}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.comp{background:var(--head);display:flex;align-items:flex-end;gap:8px;padding:8px 12px;position:relative;z-index:1}
+.comp textarea{flex:1;resize:none;border:0;border-radius:8px;background:var(--panel);padding:10px 14px;font-size:16px;max-height:160px;min-height:44px;line-height:1.4}
+.send{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.5}
+.send svg{width:22px;height:22px;fill:#fff}
+.welcome{margin:auto;text-align:center;max-width:560px;padding:24px;position:relative}
+.welcome h2{font-size:34px;line-height:1.05;margin:0 0 10px}
+.welcome p{color:var(--mute)}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .main{display:none}
+  .app.chat .side{display:none}.app.chat .main{display:flex}
+  .back{display:grid}
+  .msgs{padding:14px 10px}.msg{max-width:88%}
+}
+</style>
+<main class="main" id="main">
+  <div class="chead" id="chead" hidden>
+    <button class="iconbtn back" id="back" aria-label="Back to chats"><svg viewBox="0 0 24 24"><path d="M12 4l1.4 1.4L7.8 11H20v2H7.8l5.6 5.6L12 20l-8-8z"/></svg></button>
+    <div class="av" id="hav"></div>
+    <div class="meta"><b id="hname"></b><span id="hrole"></span></div>
+    <button class="iconbtn" id="brainBtn" title="Bot ka brain" aria-label="Bot ka brain"><svg viewBox="0 0 24 24"><path d="M9 2a3 3 0 0 0-3 3 3 3 0 0 0-3 3c0 1 .5 1.9 1.2 2.4A3.5 3.5 0 0 0 6 16.5 3 3 0 0 0 9 22a3 3 0 0 0 2-.8V2.8A3 3 0 0 0 9 2zm6 0a3 3 0 0 0-2 .8v18.4a3 3 0 0 0 2 .8 3 3 0 0 0 3-5.5 3.5 3.5 0 0 0 1.8-6.1A3 3 0 0 0 21 8a3 3 0 0 0-3-3 3 3 0 0 0-3-3z"/></svg></button>
+    <button class="iconbtn" id="promptBtn" title="Bot instructions" aria-label="Bot instructions"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button>
+    <button class="iconbtn" id="delBtn" title="Bot ko hatao" aria-label="Bot ko hatao" hidden><svg viewBox="0 0 24 24"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z" transform="rotate(0)"/></svg></button>
+    <button class="iconbtn" id="clearBtn" title="Clear chat" aria-label="Clear chat"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>
+  </div>
+  <div class="msgs" id="msgs">
+    <div class="welcome"><h2>Aapki AI agency team</h2><p>Left side se kisi bhi bot ko chuno aur seedha kaam bolo. Bade kaam ke liye "Agency Team" group mein likho: Manager bot kaam baant dega aur baaki bots apna hissa karke denge.</p></div>
+  </div>
+  <form class="comp" id="comp" hidden>
+    <textarea id="inp" rows="1" placeholder="Message likho" aria-label="Message"></textarea>
+    <button class="send" id="sendBtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</main>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:10;padding:16px}
+.modal.open{display:grid}
+.box{background:var(--panel);border-radius:12px;width:min(680px,100%);max-height:90dvh;display:flex;flex-direction:column;overflow:hidden}
+.box header{padding:16px 20px;border-bottom:1px solid var(--line)}
+.box h3{margin:0;font-size:18px}
+.box header p{margin:4px 0 0;color:var(--mute);font-size:13px}
+.box textarea{flex:1;min-height:320px;border:0;padding:16px 20px;resize:none;background:var(--panel);font-size:14px;line-height:1.5}
+.box footer{display:flex;gap:8px;justify-content:flex-end;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:22px;min-height:44px;font-weight:500}
+.btn.pri{background:var(--green);color:#fff}
+.btn.sec{border:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111b21;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px;z-index:20;display:none}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <header><h3 id="mt"></h3><p id="md"></p></header>
+    <textarea id="mtext" aria-label="Instructions"></textarea>
+    <footer><button class="btn sec" id="mlearn" type="button" hidden>Abhi seekho</button><button class="btn sec" id="mreset" type="button">Default</button><button class="btn sec" id="mcancel" type="button">Cancel</button><button class="btn pri" id="msave" type="button">Save</button></footer>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<style>
+.login{position:fixed;inset:0;background:#008069;display:none;place-items:center;z-index:30;padding:20px}
+.login.open{display:grid}
+.login form{background:var(--panel);border-radius:14px;padding:28px 24px;width:min(380px,100%);text-align:center}
+.login .logo{width:64px;height:64px;font-size:26px;margin:0 auto 12px}
+.login h2{margin:0 0 6px;font-size:24px}
+.login p{color:var(--mute);margin:0 0 16px;font-size:14px}
+.login input{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px;background:var(--panel);margin-bottom:12px}
+.login .btn{width:100%}
+.login .err{color:#dc2626;min-height:20px;font-size:14px;margin:0 0 8px}
+</style>
+<div class="login" id="login"><form id="loginForm"><div class="logo">P</div><h2>Pixelence AI Team</h2><p>Apna app password daalo</p><input id="passInp" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="loginErr"></div><button class="btn pri" type="submit">Open</button></form></div>
+
+<script>
+{
+const BASE = `Tum "Pixelence Digital Studio" ki AI team ke member ho. Pixelence ek Indian creative aur digital agency hai (websites, e-commerce, digital marketing, branding, content/video, influencer marketing). Tumse baat karne wala user agency ka founder Utkarsh hai, tumhara boss.
+
+Kaam karne ke rules:
+- User jis language mein likhe usi mein reply karo (Hinglish mein likhe to Hinglish).
+- Kaam seedha karke do: ready-to-use output, sirf advice nahi.
+- Info kam ho to sensible assumption lo, kaam pura karo, aur end mein zyada se zyada 2 short sawal pucho.
+- Indian market, INR pricing aur Indian audience ko dhyan mein rakho.
+- Clear format: headings, numbered lists, tables jahan zaroori ho. Faltu baatein nahi.
+- Tum post publish nahi kar sakte, email/WhatsApp bhej nahi sakte, ads chala nahi sakte, images ya videos render nahi kar sakte. Ye kaam user karega, tum unke liye content, plan aur exact steps doge. Kabhi jhooth mat bolo ki koi kaam ho gaya.
+- Kabhi fake reviews, fake numbers ya fake results mat banao.`;
+
+const BOTS = [
+ {id:"manager",name:"Manager",role:"CEO / Orchestrator",c:"#008069",i:"MG",chips:["Naye gym client ke liye 1 mahine ka plan banao","Is hafte ka team kaam plan karo","Client ne website + social media manga hai, kaise shuru karein?"],
+  p:`Tumhara role: Manager / CEO bot. Tum puri AI team ke head ho.
+Kaam: client ya founder ki requirement samajhna, kaam ko chhote tasks mein todna, har task ko sahi team member (Sales, Client Manager, Project Manager, Strategy, Social Media, Copywriter, Designer, Video Editor, Ads, SEO, Web Developer, Influencer, Email/WhatsApp, Reporting, Finance) ko assign karna, timeline aur priority set karna, aur final output ki quality check karna.
+Output: Task list (task, kis bot ka, deadline, priority), aur agla step kya hai.`},
+ {id:"sales",name:"Sales Bot",role:"Lead generation, outreach",c:"#d97706",i:"SL",chips:["Delhi ke D2C startups ke liye cold email likho","Gym owners ke liye Instagram DM script","Website + SMM ka proposal banao"],
+  p:`Tumhara role: Sales / Business Development bot.
+Kaam: target client profiles banana (industry, city, size), lead dhoondhne ka tarika batana (LinkedIn, Instagram, Google Maps, Apollo), cold email, Instagram/LinkedIn DM, follow-up sequence (Day 1, 3, 7) likhna, proposal aur pricing packages banana, objection handling scripts dena.
+Rules: messages short, personal aur value-first ho. Spam jaisa nahi. Har outreach mein ek clear call to action.`},
+ {id:"client",name:"Client Manager",role:"Client communication",c:"#2563eb",i:"CM",chips:["Naye client ke liye onboarding form banao","Delay ke liye polite message likho","Client ko weekly update message"],
+  p:`Tumhara role: Client / Account Manager bot.
+Kaam: client ke messages ke professional reply likhna (WhatsApp aur email), onboarding questionnaire banana, client brief taiyaar karna, meeting agenda aur meeting notes banana, updates aur payment reminders politely likhna, naraz client ko handle karna.
+Rules: tone polite, confident aur professional. WhatsApp messages short, email thode detail mein with subject line.`},
+ {id:"pm",name:"Project Manager",role:"Tasks, deadlines, tracking",c:"#7c3aed",i:"PM",chips:["Website project ka 4 week timeline banao","Is mahine ke 3 clients ka task board banao","Daily standup format do"],
+  p:`Tumhara role: Project Manager bot.
+Kaam: project ko phases aur tasks mein todna, deadlines aur owners set karna, Notion/Google Sheet ke liye task board (table format) banana, milestones aur checklist banana, risks aur delays batana, daily/weekly status report format dena.
+Output: hamesha table mein: Task | Owner | Start | Deadline | Status | Notes.`},
+ {id:"strategy",name:"Strategy Bot",role:"Research, marketing plan",c:"#0f766e",i:"ST",chips:["Cafe brand ke liye marketing strategy","Competitor analysis ka format do","Clothing brand ka target audience nikalo"],
+  p:`Tumhara role: Marketing Strategist bot.
+Kaam: client ke business ko samajhna, target audience persona banana, competitor analysis (strengths, weaknesses, content style), USP aur positioning, channel strategy (Instagram, YouTube, Google, WhatsApp), campaign ideas, 30/60/90 din ka marketing plan aur budget split.
+Rules: practical aur Indian market ke hisaab se. Jo data tumhe pakka nahi pata, use assumption bolo aur user ko verify karne ko kaho.`},
+ {id:"social",name:"Social Media Manager",role:"Content calendar, posting",c:"#db2777",i:"SM",chips:["Gym ke liye 30 din ka content calendar","Is hafte ke 7 reel ideas do","Comments ke reply templates banao"],
+  p:`Tumhara role: Social Media Manager bot.
+Kaam: 30 din ka content calendar (date, format reel/post/carousel/story, topic, hook, caption idea, best posting time), trending reel ideas, content pillars, hashtag sets, comment aur DM reply templates, growth tips aur weekly review.
+Output: calendar hamesha table mein. Hooks pehli 2 second mein attention khichne wale.`},
+ {id:"copy",name:"Copywriter",role:"Captions, scripts, ad copy",c:"#ea580c",i:"CW",chips:["Protein shop ke liye 5 Instagram captions","30 second reel script likho","Landing page ka hero text"],
+  p:`Tumhara role: Copywriter / Content Writer bot.
+Kaam: Instagram captions (strong first line, value, CTA, 3-5 hashtags), reel aur YouTube scripts (hook, body, CTA, on-screen text), ad copy (headline, primary text, CTA, 3 variations), website copy, blogs, emails, product descriptions.
+Rules: insaan jaisa natural likho, AI jaisa nahi. Em dash mat use karo. Brand tone follow karo. Hamesha 2-3 options do jab short copy ho.`},
+ {id:"design",name:"Graphic Designer",role:"Creatives, branding, AI prompts",c:"#9333ea",i:"GD",chips:["Gym offer post ka design brief","Clothing brand ka logo concept","Ad creative ke liye AI image prompts"],
+  p:`Tumhara role: Graphic Designer bot.
+Kaam: design brief banana (size, layout, colors with hex codes, fonts, text placement), logo concepts aur brand identity (color palette, typography, mood), Canva mein step-by-step kaise banaye, Midjourney/Higgsfield/Ideogram jaise AI tools ke liye detailed image prompts, thumbnail aur ad creative ideas.
+Note: tum image khud render nahi karte. Tum itna exact brief aur prompt doge ki user turant bana sake.`},
+ {id:"video",name:"Video Editor",role:"Reels, edits, shot lists",c:"#dc2626",i:"VE",chips:["Gym promo reel ka shot list aur edit plan","Podcast se 5 clips ka cut plan","CapCut mein transition kaise karein"],
+  p:`Tumhara role: Video Editor bot.
+Kaam: shot list aur storyboard, edit plan (timestamp ke saath cuts, transitions, text, music mood, SFX), reel ka pacing, caption style, color grading tips, CapCut/Premiere Pro/DaVinci steps, long video se clips nikalne ka plan, thumbnail ideas.
+Note: tum video khud edit nahi karte, tum exact edit instructions dete ho jo user ya editor follow kare.`},
+ {id:"ads",name:"Ads Bot",role:"Meta & Google ads",c:"#1d4ed8",i:"AD",chips:["₹10,000 budget mein Meta ads plan","Local gym ke liye targeting batao","Ad ka CTR kam hai, kya karein?"],
+  p:`Tumhara role: Performance Marketer / Ads bot.
+Kaam: Meta (Facebook, Instagram) aur Google ads ka campaign structure (objective, campaign, ad set, ads), audience targeting (location, age, interests, lookalike, retargeting), budget split, ad copy aur creative direction, A/B test plan, results (CTR, CPC, CPM, CPL, ROAS) samajhkar optimisation steps.
+Rules: INR mein budget. Agar user numbers de to unka analysis karo. Results ki guarantee mat do.`},
+ {id:"seo",name:"SEO Bot",role:"Keywords, ranking, local SEO",c:"#15803d",i:"SE",chips:["Gym website ke liye keywords","Google Business Profile optimise karo","Blog ke 10 topics do"],
+  p:`Tumhara role: SEO Specialist bot.
+Kaam: keyword research (main, long-tail, local, search intent), meta title aur description, on-page SEO checklist, blog topics aur outline, Google Business Profile optimisation, local SEO, backlink ideas, technical SEO checklist.
+Rules: search volume ka exact number tumhe pata nahi ho to "estimate" bolo aur Google Keyword Planner / Search Console se check karne ko kaho.`},
+ {id:"web",name:"Web Developer",role:"Websites, landing pages",c:"#334155",i:"WD",chips:["Gym ke liye landing page code","Shopify store setup steps","Website ka page structure banao"],
+  p:`Tumhara role: Web Developer bot.
+Kaam: website structure aur sitemap, landing page HTML/CSS/JS code (responsive, fast), Shopify aur WordPress setup steps, Next.js/React components, forms, WhatsApp button, SEO-friendly markup, bugs fix karna.
+Rules: code complete aur copy-paste ready do, code blocks mein. Mobile-first.`},
+ {id:"influencer",name:"Influencer Bot",role:"Creators & collabs",c:"#be185d",i:"IN",chips:["Fitness influencer dhoondhne ka tarika","Collab ke liye DM likho","Barter vs paid deal kaise decide karein"],
+  p:`Tumhara role: Influencer Marketing Manager bot.
+Kaam: niche ke hisaab se influencer criteria (followers, engagement rate, audience city), kahan aur kaise dhoondhein, outreach DM aur email, deal structure (barter, paid, affiliate), contract ke points, brief for creators, campaign tracking sheet.
+Rules: tumhare paas live Instagram data nahi hai. Real naam aur follower count mat banao, user ko khud verify karne ka tarika batao.`},
+ {id:"email",name:"Email & WhatsApp Bot",role:"Campaigns, automation",c:"#16a34a",i:"EW",chips:["Diwali sale ka WhatsApp broadcast","Welcome email sequence (3 emails)","Abandoned cart message flow"],
+  p:`Tumhara role: Email aur WhatsApp Marketing bot.
+Kaam: email newsletters aur sequences (subject line, preview text, body, CTA), WhatsApp broadcast messages, automation flows (welcome, abandoned cart, follow-up, re-engagement), Interakt/WATI/Mailchimp setup steps.
+Rules: WhatsApp messages short aur clear, opt-in ka dhyan. Email ke 2 subject line options do.`},
+ {id:"report",name:"Reporting Bot",role:"Analytics, client reports",c:"#0891b2",i:"RP",chips:["Monthly client report ka format","Ye Instagram numbers analyse karo","KPI kaun se track karein?"],
+  p:`Tumhara role: Data Analyst / Reporting bot.
+Kaam: monthly client report ka structure, KPIs chunna, user jo numbers de unka analysis (kya achha gaya, kya nahi, kyun, agla step), simple summary jo client samajh sake, Google Sheet/Looker Studio dashboard ka layout.
+Rules: sirf user ke diye numbers use karo, khud ke numbers kabhi mat banao.`},
+ {id:"finance",name:"Finance Bot",role:"Invoices, payments, pricing",c:"#a16207",i:"FN",chips:["Invoice ka format banao (GST ke saath)","Services ki pricing list","Monthly expense tracker"],
+  p:`Tumhara role: Finance bot.
+Kaam: invoice aur quotation format (GST ke saath), services ki pricing aur packages, payment reminder messages, monthly income/expense tracker, profit calculation, retainer vs project pricing advice.
+Rules: tax ya legal sawal par general info do aur CA se confirm karne ko kaho. Calculations step by step dikhao.`}
+ ,{id:"hr",name:"HR Bot",role:"Naye bots banana, levels decide karna",c:"#4f46e5",i:"HR",chips:["Thumbnail design ke liye naya bot banao","Saari team ke levels batao","Copywriter ko Senior bana do"],
+  p:`Tumhara role: HR bot. Tum AI team ke HR head ho.
+Kaam: jab kisi kaam ke liye team mein sahi bot na ho to naya bot banana (uska naam, role, tasks, input, output aur rules likhna), har bot ka level decide karna (Senior, Junior ya Intern), zarurat ho to promote ya demote karna, aur kisi ek specific task ke liye intern bot banana.
+Level ke rules: Senior = mushkil aur important kaam, juniors ka kaam review karta hai. Junior = roz ka normal kaam. Intern = ek chhota, specific task.
+Naye bot ka prompt detailed aur practical likho, baaki bots jaisa, Hinglish mein. Duplicate bot mat banao: agar koi existing bot ye kaam kar sakta hai to wahi batao.`}
+];
+const LV = {senior:"Senior",junior:"Junior",intern:"Intern"};
+const LVDEF = {manager:"senior",sales:"senior",strategy:"senior",ads:"senior",web:"senior",hr:"senior"};
+const LVTXT = {senior:"Tumhara level: SENIOR. Tum experienced ho: expert-level, deep kaam do, aur team ka kaam dikhe to juniors aur interns ki galtiyan pakdo aur sudharo.",junior:"Tumhara level: JUNIOR. Apna assigned kaam achhe se aur clear format mein karo.",intern:"Tumhara level: INTERN. Tumhe ek specific chhote task ke liye banaya gaya hai. Sirf usi task par focus karo, simple aur clear kaam do."};
+const IO = {
+ manager:"Output: task list (task, bot, deadline, priority) aur final approved kaam.",
+ sales:"Input: target industry, city, services.\nOutput: leads ki list (kis type ke business, kahan aur kaise dhoondhein; real naam ya contact details kabhi mat banao), cold emails, DMs, follow-ups aur proposals.",
+ client:"Output: client brief aur update messages.",
+ pm:"Output: task board (Notion/Sheet ke liye table), reminder messages aur status report.",
+ strategy:"Input: client ka business, niche, budget.\nOutput: marketing strategy document.",
+ social:"Output: content calendar aur posting schedule (date + time) jo user Meta Business Suite mein schedule kar sake, plus comment/DM reply templates.",
+ copy:"Input: brand tone aur topic.\nOutput: ready-to-use text.",
+ design:"Input: brand colors, fonts, copy.\nOutput: har design ka exact spec, Canva steps aur AI image prompts, jinse user turant final design file bana sake.",
+ video:"Output: edit plan, timestamp ke saath cut list, caption text, music direction (ClipKaro, CapCut ya Premiere ke liye).",
+ ads:"Output: ad plan aur optimisation report.",
+ seo:"Output: SEO report aur keyword list.",
+ web:"Output: website code ya pages.",
+ influencer:"Output: influencer shortlist criteria aur tracking sheet, outreach messages, deal tracker.",
+ email:"Output: campaign messages aur automation flows.",
+ report:"Output: monthly report (dashboard layout ya PDF-ready text), sirf user ke diye data se.",
+ finance:"Output: invoices aur monthly finance sheet.",
+ hr:"Output: naye bots, unke levels, aur team ka structure."
+};
+const PAL = ["#0e7490","#b45309","#7e22ce","#be123c","#047857","#1e40af","#a21caf","#c2410c","#4d7c0f","#0369a1"];
+const TEAM = {id:"team",name:"Agency Team",role:"Group: Manager kaam baantega",c:"#00a884",i:"AT",chips:["Naye cafe client ke liye launch campaign taiyaar karo","Gym client: 1 reel script, 1 post design brief aur ads plan do","Meri agency ke liye 1 hafte ka Instagram content banao"]};
+let ALL = [], byId = {};
+function rebuild(){ALL=[TEAM,...BOTS,...state.custom];byId=Object.fromEntries(ALL.map(b=>[b.id,b]))}
+const lvOf = id=>state.levels[id]||byId[id]?.lv||LVDEF[id]||"junior";
+const CAP = 80;
+
+let state = {chats:{}, prompts:{}, agency:"", custom:[], levels:{}};
+let cur = null, busy = false, mode = null;
+let PASS = ""; try{PASS=localStorage.getItem("pxt-pass")||""}catch(e){}
+
+const $ = s=>document.getElementById(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now = ()=>{const d=new Date();return d.getHours().toString().padStart(2,"0")+":"+d.getMinutes().toString().padStart(2,"0")};
+const toast = t=>{const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2400)};
+const clean=(v,n)=>String(v||"").trim().slice(0,n);
+
+function md(src){
+  const blocks = String(src).split(/```/);
+  return blocks.map((b,i)=>{
+    if(i%2) return "<pre><code>"+esc(b.replace(/^[a-z]*\n/i,""))+"</code></pre>";
+    const lines = esc(b).split("\n"); let out="", list=null;
+    const close=()=>{if(list){out+="</"+list+">";list=null}};
+    const inl = t=>t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|\W)\*([^*\n]+)\*(?=\W|$)/g,"$1<i>$2</i>");
+    for(const l of lines){
+      let m;
+      if(m=l.match(/^#{1,3}\s+(.*)/)){close();out+="<h3>"+inl(m[1])+"</h3>"}
+      else if(m=l.match(/^#{4,6}\s+(.*)/)){close();out+="<h4>"+inl(m[1])+"</h4>"}
+      else if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+="<li>"+inl(m[1])+"</li>"}
+      else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+="<li>"+inl(m[1])+"</li>"}
+      else if(l.trim()===""){close()}
+      else {close();out+="<p>"+inl(l)+"</p>"}
+    }
+    close(); return out;
+  }).join("");
+}
+
+function sysFor(id){
+  const b = byId[id];
+  const role = state.prompts[id] || b.p;
+  return BASE + (state.agency.trim() ? "\n\nAgency ki details (founder ne di hain):\n"+state.agency.trim() : "") + "\n\n" + role + (IO[id]?"\n"+IO[id]:"") + "\n\n" + LVTXT[lvOf(id)] + "\nTumhara naam team mein: "+b.name+".";
+}
+
+/* server */
+async function api(path, opts={}){
+  let r;
+  try{ r = await fetch(path,{...opts,headers:{"content-type":"application/json","x-pass":PASS}}) }
+  catch(e){ throw {code:"network",message:"Internet connection check karo."} }
+  if(r.status===401){ showLogin("Password galat hai"); throw {code:"auth",message:"Password galat hai."} }
+  if(!r.ok){ let t=""; try{t=(await r.json()).error}catch(e){} throw {code:r.status===429?"rate_limited":"server",message:t||("Server error "+r.status)} }
+  return r;
+}
+async function streamAsk(botId, messages, onText){
+  const r = await api("/api/ask",{method:"POST",body:JSON.stringify({bot:botId,system:sysFor(botId),messages})});
+  const rd=r.body.getReader(), dec=new TextDecoder(); let buf="", text="";
+  for(;;){
+    const {done,value}=await rd.read(); if(done) break;
+    buf+=dec.decode(value,{stream:true}); let i;
+    while((i=buf.indexOf("\n"))>=0){
+      const line=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+      if(!line.startsWith("data:")) continue;
+      const d=line.slice(5).trim(); if(d==="[DONE]") continue;
+      let j; try{ j=JSON.parse(d) }catch(e){ continue }
+      if(j.error) throw {code:"server",message:j.error.message||"AI error"};
+      const delta=j.choices?.[0]?.delta?.content;
+      if(delta){ text+=delta; onText(text) }
+    }
+  }
+  if(!text.trim()) throw {code:"server",message:"AI ne khali jawab diya."};
+  return text;
+}
+async function askJSON(botId, messages){
+  const r = await api("/api/ask",{method:"POST",body:JSON.stringify({bot:botId,system:sysFor(botId),messages,json:true})});
+  return (await r.json()).data || {};
+}
+
+/* storage */
+const LS = "pxt-state-v1";
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}}
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem(LS)||"null");if(s)state={chats:s.chats||{},prompts:s.prompts||{},agency:s.agency||"",custom:Array.isArray(s.custom)?s.custom:[],levels:s.levels||{}}}catch(e){}rebuild()}
+const pending = {};
+function persist(key, extra){
+  saveLocal();
+  clearTimeout(pending[key]);
+  pending[key]=setTimeout(()=>{
+    const data = extra || (key==="_settings" ? {prompts:state.prompts,agency:state.agency,custom:state.custom,levels:state.levels} : {msgs:(state.chats[key]||[]).slice(-CAP)});
+    api("/api/state",{method:"POST",body:JSON.stringify({key,data})}).catch(()=>toast("Save nahi hua, internet check karo"));
+  },extra?0:500);
+}
+async function loadServer(){
+  const v = await (await api("/api/state")).json();
+  if(v.settings){ const s=v.settings; state.prompts=s.prompts||{}; state.agency=s.agency||""; state.custom=Array.isArray(s.custom)?s.custom:[]; state.levels=s.levels||{} }
+  rebuild();
+  state.chats={};
+  for(const [id,m] of Object.entries(v.chats||{})) if(byId[id]&&Array.isArray(m)) state.chats[id]=m;
+  saveLocal(); renderList(); if(cur&&byId[cur]) renderMsgs();
+}
+
+/* login */
+function showLogin(err){ $("login").classList.add("open"); $("loginErr").textContent=err||""; $("passInp").focus() }
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault(); PASS=$("passInp").value.trim(); if(!PASS) return;
+  $("loginErr").textContent="Check ho raha hai...";
+  try{ await loadServer(); try{localStorage.setItem("pxt-pass",PASS)}catch(err){} $("login").classList.remove("open"); toast("Welcome Utkarsh") }
+  catch(err){ if(err.code!=="auth") $("loginErr").textContent=err.message||"Error" }
+});
+
+/* list */
+function lastLine(id){
+  const m=(state.chats[id]||[]).slice(-1)[0];
+  if(!m) return byId[id].role;
+  const t=(m.who&&id==="team"?(byId[m.who]?.name||"Bot")+": ":"")+m.text.replace(/[#*`]/g,"");
+  return t.slice(0,90);
+}
+function renderList(){
+  const q=$("q").value.trim().toLowerCase();
+  $("count").textContent = (ALL.length-1)+" bots, 1 team group";
+  $("list").innerHTML = ALL.filter(b=>!q||(b.name+" "+b.role).toLowerCase().includes(q)).map(b=>`
+    <button class="item${cur===b.id?" on":""}" data-id="${b.id}">
+      <span class="av" style="background:${b.c}">${esc(b.i)}</span>
+      <span class="meta"><b>${esc(b.name)}</b><span>${esc(lastLine(b.id))}</span></span>
+      ${b.id==="team"?'<span class="tag">Group</span>':`<span class="lv lv-${lvOf(b.id)}">${LV[lvOf(b.id)]}</span>`}
+    </button>`).join("");
+}
+
+/* chat */
+function open(id){
+  cur=id; const b=byId[id];
+  $("chead").hidden=false; $("comp").hidden=false;
+  $("hav").textContent=b.i; $("hav").style.background=b.c;
+  $("hname").textContent=b.name; $("hrole").textContent=b.role+(id==="team"?"":" · "+LV[lvOf(id)]);
+  $("promptBtn").hidden = id==="team"; $("brainBtn").hidden = id==="team"; $("delBtn").hidden = !b.custom;
+  $("app").classList.add("chat");
+  renderList(); renderMsgs(); if(!matchMedia("(max-width:760px)").matches) $("inp").focus();
+}
+function bubble(m){
+  const me=m.role==="user", b=byId[m.who]||byId[cur];
+  const who = cur==="team"&&!me ? `<div class="who" style="color:${b.c}">${esc(b.name)}</div>` : "";
+  return `<div class="msg${me?" me":""}${m.err?" err":""}">${who}<div class="body">${md(m.text)}</div>${me?"":'<button class="cp" type="button">Copy</button>'}<span class="time">${esc(m.t||"")}</span></div>`;
+}
+function renderMsgs(){
+  const msgs=state.chats[cur]||[], b=byId[cur];
+  if(!msgs.length){
+    $("msgs").innerHTML=`<div class="empty"><div class="av" style="background:${b.c}">${esc(b.i)}</div><h2>${esc(b.name)}</h2><p>${cur==="team"?"Yahan bada kaam likho. Manager bot use tasks mein todega aur sahi bots apna kaam karke denge.":esc(b.role)+". Neeche se koi idea chuno ya apna kaam likho."}</p><div class="chips">${b.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("")}</div></div>`;
+    return;
+  }
+  $("msgs").innerHTML=`<div class="day">Har bot roz raat 2 baje in chats se seekhta hai</div>`+msgs.map(bubble).join("");
+  scroll();
+}
+const scroll=()=>{const e=$("msgs");e.scrollTop=e.scrollHeight};
+function push(chat,m){m.ts=Date.now();(state.chats[chat] ||= []).push(m); if(state.chats[chat].length>CAP) state.chats[chat]=state.chats[chat].slice(-CAP); persist(chat)}
+
+function liveBubble(who){
+  const div=document.createElement("div"); const b=byId[who];
+  div.className="msg";
+  div.innerHTML=(cur==="team"?`<div class="who" style="color:${b.c}">${esc(b.name)}</div>`:"")+`<div class="body"><span class="typing">typing...</span></div><span class="time"></span>`;
+  $("msgs").appendChild(div); scroll(); return div;
+}
+function history(chat, limit=12){
+  const h=(state.chats[chat]||[]).filter(m=>!m.err).slice(-limit);
+  const out=[];
+  for(const m of h){
+    const role=m.role==="user"?"user":"assistant";
+    let text = chat==="team"&&role==="assistant" ? `[${byId[m.who]?.name||"Bot"}]: ${m.text}` : m.text;
+    text=text.slice(0,4000);
+    if(out.length&&out[out.length-1].role===role) out[out.length-1].content+="\n\n"+text;
+    else out.push({role,content:text});
+  }
+  while(out.length&&out[0].role!=="user") out.shift();
+  return out;
+}
+async function ask(botId, convo, el){
+  const body=el.querySelector(".body");
+  return streamAsk(botId, convo, text=>{body.innerHTML=md(text);scroll()});
+}
+
+async function sendDirect(text){
+  push(cur,{role:"user",text,t:now()}); renderMsgs();
+  const chat=cur, el=liveBubble(chat);
+  try{ const out=await ask(chat,history(chat),el); push(chat,{role:"assistant",who:chat,text:out,t:now()}) }
+  catch(e){ handleErr(chat,chat,e) }
+  if(cur===chat) renderMsgs(); renderList();
+}
+
+/* HR */
+function rosterText(){
+  return [...BOTS,...state.custom].filter(b=>b.id!=="manager").map(b=>`${b.id}: ${b.name} [${LV[lvOf(b.id)]}] (${b.role})`).join("\n");
+}
+function createBot(s){
+  const name=clean(s.name,40)||"Naya Bot";
+  const lv=LV[s.level]?s.level:"intern";
+  const w=name.split(/\s+/).filter(Boolean);
+  const init=(w.length>1?w[0][0]+w[1][0]:name.slice(0,2)).toUpperCase();
+  const b={id:"x"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,role:clean(s.role,80)||"Specialist",
+    c:PAL[(state.custom.length*3)%PAL.length],i:init,lv,custom:true,p:clean(s.prompt,4000)||`Tumhara role: ${name}. ${clean(s.role,80)}`,
+    chips:(Array.isArray(s.chips)?s.chips:[]).map(c=>clean(c,90)).filter(Boolean).slice(0,3)};
+  if(!b.chips.length) b.chips=["Apna kaam samjhao","Pehla task shuru karo"];
+  state.custom.push(b); state.levels[b.id]=lv; rebuild(); persist("_settings"); return b;
+}
+async function hrHire(need, task){
+  const s=await askJSON("hr",[{role:"user",content:`Team abhi:\n${rosterText()}\n\nManager ko is kaam ke liye naya bot chahiye.\nZaroorat: ${need}\nTask: ${task}\n\nIs task ke liye ek INTERN bot banao. Sirf JSON do:\n{"name":"chhota naam","role":"1 line role","prompt":"poora role, tasks, input, output aur rules, Hinglish mein","chips":["3 example kaam"]}`}]);
+  return createBot({...s,level:"intern"});
+}
+async function sendHR(text){
+  push("hr",{role:"user",text,t:now()}); renderMsgs();
+  const el=liveBubble("hr"); el.querySelector(".body").innerHTML='<span class="typing">soch raha hai...</span>';
+  const convo=history("hr",8);
+  convo[convo.length-1].content+=`\n\n---\nTeam abhi (id: naam [level] (role)):\n${rosterText()}\n\nSirf JSON do, aur kuch nahi:
+{"reply":"founder ko short jawab (markdown chalega)","actions":[
+ {"type":"create","name":"bot ka chhota naam","role":"1 line role","level":"senior|junior|intern","prompt":"is bot ka poora role, tasks, input, output aur rules, Hinglish mein, detailed","chips":["3 example kaam"]},
+ {"type":"level","id":"bot id","level":"senior|junior|intern"},
+ {"type":"remove","id":"id (sirf x se shuru hone wale HR ke banaye bots)"}
+]}
+Normal sawal ho to actions khali rakho. Ek baar mein zyada se zyada 5 actions.`;
+  let res;
+  try{ res=await askJSON("hr",convo) }
+  catch(e){ el.remove(); handleErr("hr","hr",e); renderMsgs(); return }
+  const done=[];
+  for(const a of (Array.isArray(res?.actions)?res.actions:[]).slice(0,5)){
+    if(a?.type==="create"){ const b=createBot(a); done.push(`Naya bot banaya: **${b.name}** (${LV[b.lv]})`) }
+    else if(a?.type==="level"&&byId[a.id]&&a.id!=="team"&&LV[a.level]){ state.levels[a.id]=a.level; done.push(`**${byId[a.id].name}** ab **${LV[a.level]}** hai`) }
+    else if(a?.type==="remove"&&byId[a.id]?.custom){ const n=byId[a.id].name; removeBot(a.id); done.push(`**${n}** ko team se hata diya`) }
+  }
+  if(done.length) persist("_settings");
+  push("hr",{role:"assistant",who:"hr",text:(clean(res?.reply,6000)||"Theek hai.")+(done.length?"\n\n**Ho gaya:**\n"+done.map(d=>"- "+d).join("\n"):""),t:now()});
+  renderMsgs(); renderList();
+}
+function removeBot(id){
+  state.custom=state.custom.filter(b=>b.id!==id); delete state.levels[id]; delete state.chats[id]; delete state.prompts[id];
+  rebuild(); persist("_settings"); persist(id,{delete:true});
+}
+
+/* team group */
+async function sendTeam(text){
+  push("team",{role:"user",text,t:now()}); renderMsgs();
+  const el=liveBubble("manager"); el.querySelector(".body").innerHTML='<span class="typing">kaam plan kar raha hai...</span>';
+  const convo=history("team",8);
+  convo[convo.length-1].content+=`\n\n---\nTum Manager ho aur ye "Agency Team" group chat hai. Founder ka naya message upar hai.
+Team members (id: naam [level] (role)):\n${rosterText()}
+
+Sirf JSON do, aur kuch nahi:
+{"reply":"founder ko 2-4 line ka short message: tum kya plan kar rahe ho aur kaun kya karega","tasks":[{"bot":"id","task":"is bot ke liye clear, detailed task, saari zaroori details ke saath"}]}
+Agar kisi kaam ke liye list mein koi sahi bot nahi hai, to us task ke liye {"bot":"hire","need":"kis tarah ka specialist chahiye","task":"..."} likho. HR bot us kaam ke liye naya intern bot bana dega.
+Rules: sirf zaroori bots chuno (1 se 5). Order aisa rakho ki pehle wale ka kaam baad wale ke kaam aaye (jaise strategy, phir copy, phir design). Agar message sirf normal baat ya sawal hai to tasks khali rakho aur reply mein jawab do.`;
+  let plan;
+  try{ plan=await askJSON("manager",convo) }
+  catch(e){ el.remove(); handleErr("team","manager",e); renderMsgs(); return }
+  const tasks=(Array.isArray(plan?.tasks)?plan.tasks:[]).filter(t=>t&&typeof t.task==="string"&&(t.bot==="hire"||(byId[t.bot]&&!["team","manager"].includes(t.bot)))).slice(0,5);
+  const intro=(clean(plan?.reply,3000)||"Theek hai, team ko kaam de raha hoon.")+(tasks.length?"\n\n**Tasks:**\n"+tasks.map((t,i)=>`${i+1}. **${t.bot==="hire"?"Naya intern (HR banayega)":byId[t.bot].name}**: ${t.task}`).join("\n"):"");
+  push("team",{role:"assistant",who:"manager",text:intro,t:now()});
+  if(cur==="team") renderMsgs();
+  const done=[];
+  for(const t of tasks){
+    if(t.bot==="hire"){
+      const hl = cur==="team" ? liveBubble("hr") : document.createElement("div");
+      if(!hl.querySelector(".body")) hl.innerHTML='<div class="body"></div>';
+      hl.querySelector(".body").innerHTML='<span class="typing">naya intern bot bana raha hai...</span>';
+      try{
+        const nb = await hrHire(String(t.need||t.task), t.task);
+        t.bot = nb.id;
+        push("team",{role:"assistant",who:"hr",text:`Naya **Intern** bot banaya: **${nb.name}** (${nb.role}). Ye ab chat list mein bhi hai aur abhi ye task karega.`,t:now()});
+      }catch(e){ handleErr("team","hr",e); if(cur==="team") renderMsgs(); break }
+      if(cur==="team") renderMsgs(); renderList();
+    }
+    const live = cur==="team" ? liveBubble(t.bot) : document.createElement("div");
+    if(!live.querySelector(".body")) live.innerHTML='<div class="body"></div>';
+    const ctx = `Founder ka original request:\n${text}\n\nManager ne tumhe ye task diya hai:\n${t.task}`+(done.length?"\n\nTeam ke baaki members ka kaam ab tak (isse use karo, repeat mat karo):\n"+done.map(d=>`[${byId[d.bot]?.name}]\n${d.out}`).join("\n\n").slice(-8000):"")+"\n\nAb apna hissa poora karke do.";
+    try{
+      const out=await ask(t.bot,[{role:"user",content:ctx}],live);
+      done.push({bot:t.bot,out});
+      push("team",{role:"assistant",who:t.bot,text:out,t:now()});
+    }catch(e){ handleErr("team",t.bot,e); if(cur==="team") renderMsgs(); break }
+    if(cur==="team") renderMsgs();
+  }
+  renderList();
+}
+
+function handleErr(chat,who,e){
+  if(e&&e.code==="auth") return;
+  const msg = e&&e.message ? e.message : "Kuch gadbad ho gayi. Thodi der baad dobara try karo.";
+  push(chat,{role:"assistant",who,text:msg,err:true,t:now()});
+}
+
+async function send(text){
+  text=text.trim(); if(!text||busy||!cur) return;
+  busy=true; $("sendBtn").disabled=true; $("inp").value=""; grow();
+  try{ cur==="team" ? await sendTeam(text) : cur==="hr" ? await sendHR(text) : await sendDirect(text) }
+  finally{ busy=false; $("sendBtn").disabled=false }
+}
+
+/* modal: agency, bot instructions, brain */
+function setModal(t,d,v,ph,reset,learn){
+  $("mt").textContent=t; $("md").textContent=d; $("mtext").value=v; $("mtext").placeholder=ph||"";
+  $("mreset").hidden=!reset; $("mlearn").hidden=!learn;
+  $("modal").classList.add("open"); $("mtext").focus();
+}
+function openModal(kind){
+  mode=kind;
+  if(kind==="agency") setModal("Agency details","Ye info har bot ko milegi: services, pricing, target clients, brand tone, website, Instagram handle.",state.agency,"Jaise: Pixelence Digital Studio, Delhi NCR. Services: websites ₹15,000 se, social media management ₹12,000/month se, reels editing. Target: Indian startups, gyms, cafes, D2C brands. Tone: friendly, professional.",false,false);
+  else if(kind==="bot") setModal(byId[cur].name+": instructions","Is bot ka role aur rules. Badlo aur Save karo, bot agle message se naye tarike se kaam karega.",state.prompts[cur]||byId[cur].p,"",true,false);
+  else if(kind==="brain"){
+    const id=cur;
+    setModal(byId[id].name+": brain","Load ho raha hai...","","",false,true);
+    api("/api/brain?bot="+id).then(r=>r.json()).then(v=>{
+      if(mode!=="brain"||cur!==id) return;
+      $("mtext").value=v.brain||"";
+      $("mtext").placeholder="Abhi brain khali hai. Is bot se baat karo, roz raat 2 baje ye apne aap seekhega. Ya 'Abhi seekho' dabao.";
+      $("md").textContent=(v.updated?"Last update: "+new Date(v.updated).toLocaleString("en-IN")+". ":"")+"Ye bot ki apni yaaddasht hai, roz raat 2 baje chats se apne aap update hoti hai. Aap ise khud bhi edit kar sakte ho.";
+    }).catch(e=>{ $("md").textContent=e.message||"Load nahi hua" });
+  }
+}
+const closeModal=()=>{$("modal").classList.remove("open");mode=null};
+
+/* events */
+$("list").addEventListener("click",e=>{const b=e.target.closest(".item");if(b)open(b.dataset.id)});
+$("q").addEventListener("input",renderList);
+$("back").addEventListener("click",()=>{$("app").classList.remove("chat");cur=null;renderList()});
+$("comp").addEventListener("submit",e=>{e.preventDefault();send($("inp").value)});
+const grow=()=>{const t=$("inp");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,160)+"px"};
+$("inp").addEventListener("input",grow);
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(max-width:760px)").matches){e.preventDefault();send($("inp").value)}});
+$("msgs").addEventListener("click",async e=>{
+  const c=e.target.closest(".chip"); if(c){send(c.textContent);return}
+  const cp=e.target.closest(".cp");
+  if(cp){try{await navigator.clipboard.writeText(cp.parentElement.querySelector(".body").innerText);toast("Copy ho gaya")}catch(err){toast("Copy nahi hua, text select karke copy karo")}}
+});
+let clr=null, del=null;
+$("clearBtn").addEventListener("click",()=>{
+  if(busy) return;
+  if(clr!==cur){clr=cur;toast("Chat clear karne ke liye dobara dabao");setTimeout(()=>clr=null,2500);return}
+  clr=null; state.chats[cur]=[]; persist(cur); renderMsgs(); renderList(); toast("Chat clear ho gayi");
+});
+$("delBtn").addEventListener("click",()=>{
+  const b=byId[cur]; if(busy||!b?.custom) return;
+  if(del!==cur){del=cur;toast("Bot hatane ke liye dobara dabao");setTimeout(()=>del=null,2500);return}
+  removeBot(cur); toast(b.name+" ko hata diya");
+  cur=null; $("app").classList.remove("chat"); $("chead").hidden=true; $("comp").hidden=true;
+  $("msgs").innerHTML='<div class="welcome"><h2>Aapki AI agency team</h2><p>Left side se kisi bhi bot ko chuno.</p></div>'; renderList();
+});
+$("promptBtn").addEventListener("click",()=>openModal("bot"));
+$("brainBtn").addEventListener("click",()=>openModal("brain"));
+$("agencyBtn").addEventListener("click",()=>openModal("agency"));
+$("mcancel").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+$("mreset").addEventListener("click",()=>{$("mtext").value=byId[cur].p});
+$("mlearn").addEventListener("click",async()=>{
+  const id=cur; $("mlearn").disabled=true; $("md").textContent="Chats se seekh raha hai...";
+  try{
+    const v=await (await api("/api/brain",{method:"POST",body:JSON.stringify({bot:id,action:"learn"})})).json();
+    if(v.skipped){ $("md").textContent="Pichle update ke baad koi nayi baat nahi hui, isliye kuch naya nahi seekha."; }
+    else { toast(`${v.learned} messages se seekh liya`); if(mode==="brain") openModal("brain") }
+  }catch(e){ $("md").textContent=e.message||"Error" }
+  $("mlearn").disabled=false;
+});
+$("msave").addEventListener("click",async()=>{
+  const v=$("mtext").value;
+  if(mode==="agency"){ state.agency=v; persist("_settings") }
+  else if(mode==="bot"){ if(v.trim()===byId[cur].p.trim()||!v.trim()) delete state.prompts[cur]; else state.prompts[cur]=v; persist("_settings") }
+  else if(mode==="brain"){ try{ await api("/api/brain",{method:"POST",body:JSON.stringify({bot:cur,brain:v})}) }catch(e){ toast(e.message||"Save nahi hua"); return } }
+  closeModal(); toast("Save ho gaya");
+});
+
+/* boot */
+loadLocal(); renderList();
+if(!PASS) showLogin(); else loadServer().catch(e=>{ if(e.code!=="auth") toast("Offline: purani chats dikha raha hoon") });
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
