@@ -11,6 +11,6 @@ export const authed = (_req: Request) => true;
 
 export const okId = (s: unknown): s is string => typeof s === "string" && /^[a-z0-9]{1,24}$/.test(s);
 
-export const DEFAULT_BOTS = ["manager","sales","client","pm","strategy","social","copy","design","video","ads","seo","web","influencer","email","report","finance","hr"];
+export const DEFAULT_BOTS = ["manager","sales","client","pm","strategy","social","copy","design","video","ads","seo","web","influencer","email","report","finance","hr","leads"];
 
 export const deny = () => Response.json({ error: "Password galat hai" }, { status: 401 });

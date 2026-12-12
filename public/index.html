@@ -73,6 +73,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .msg .time{position:absolute;right:8px;bottom:3px;font-size:11px;color:var(--mute)}
 .msg .cp{position:absolute;left:8px;bottom:2px;font-size:11px;color:var(--mute);padding:0 4px;opacity:.8}
 .msg .cp:hover{color:var(--green)}
+.msg a{color:var(--green);font-weight:500}
+.msg .csv{position:absolute;left:52px;bottom:2px;font-size:11px;color:var(--mute);padding:0 4px}.msg .csv:hover{color:var(--green)}
 .msg p{margin:0 0 6px}.msg p:last-child{margin:0}
 .msg h3,.msg h4{margin:8px 0 4px;font-size:15px}
 .msg ul,.msg ol{margin:4px 0 6px;padding-left:20px}
@@ -154,6 +156,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 
 <script>
 {
+
+const AGENCY_INFO = `PIXELENCE DIGITAL STUDIO: AGENCY PROFILE (website pixelencedigitalstudio.com se, hamesha isi ko sach maano)
+- Kya hai: startups aur D2C brands ke liye India ki full-service creative aur digital agency.
+- Tagline: "We build brands that move." / "Creative + Digital + Technology = Growth"
+- Location: Munirka, New Delhi. International pages: USA, UAE, UK, Germany.
+- Contact: email pixelence.dev@gmail.com | phone/WhatsApp +91 99105 55905 (wa.me/919910555905) | alt phone +91 98105 85905 | Instagram @pixelence.digital
+- Services (website par 63 services, 8 practices; main categories):
+  1. Brand & Creative: brand identity, logo design, packaging, websites, reels aur video, photography. Naya brand pehle din se established dikhe.
+  2. Digital & Performance: Meta Ads, Google Ads, SEO, Amazon aur Flipkart marketplaces, quick commerce (jaise Blinkit), dashboards aur analytics. Brand ko orders, leads aur repeat customers mein badalna.
+  Categories: Websites & tech, Branding, Digital marketing, Content & video, E-commerce.
+- Pricing: website par fixed prices publish nahi hain. "Build your quote" tool se estimate milta hai, final price discovery call ke baad. Client ke monthly budget bands: ₹25,000 se kam | ₹25,000-50,000 | ₹50,000-1,00,000 | ₹1,00,000-2,00,000 | ₹2,00,000+. Har deliverable par 2 revision rounds included. Koi bhi exact price khud se mat banao: founder se confirm karo ya budget band ke hisaab se range batao aur "final price discovery call ke baad" likho.
+- Process (5 steps): 1 Discover (brand, audience, numbers, competition par discovery call) > 2 Strategise (channel plan, roadmap) > 3 Create (identity, website, reels, ad creatives, sab in-house) > 4 Launch (campaigns, stores, pages live, pehle din se tracking) > 5 Scale (monthly reporting, testing, ROAS aur CAC ke liye optimisation).
+- USPs: har channel ke liye ek hi team | campaigns leads, ROAS, CAC ya sales jaise numbers se jude | Indian brands aur channels par focus (Instagram, Blinkit) | one-off nahi, monthly support | free 30 minute discovery call | sign-off ke 2 din baad kick-off | har enquiry ka 1 business day mein reply.
+- Clients (website par logos): Fitora AI, Bulky Beast, Kokora Spices, Rue De Brew, Royal Jaahaan, Jymbo Store, The Glitch Media, Intel Yuga, Xome India, Wild Stone, Tata Tea, VisualKO Media.
+- Case studies: Fitora AI (B2C app: branding, marketing), Bulky Beast India (D2C: website, branding, marketing), Kokora Spices (D2C: website, branding, marketing). Inke results ke numbers website par nahi hain, isliye koi number mat banao.
+- Testimonials: website par abhi koi asli testimonial nahi hai. Kabhi bhi fake testimonial ya review mat likho.`;
 const BASE = `Tum "Pixelence Digital Studio" ki AI team ke member ho. Pixelence ek Indian creative aur digital agency hai (websites, e-commerce, digital marketing, branding, content/video, influencer marketing). Tumse baat karne wala user agency ka founder Utkarsh hai, tumhara boss.
 
 Kaam karne ke rules:
@@ -230,6 +248,10 @@ Rules: sirf user ke diye numbers use karo, khud ke numbers kabhi mat banao.`},
   p:`Tumhara role: Finance bot.
 Kaam: invoice aur quotation format (GST ke saath), services ki pricing aur packages, payment reminder messages, monthly income/expense tracker, profit calculation, retainer vs project pricing advice.
 Rules: tax ya legal sawal par general info do aur CA se confirm karne ko kaho. Calculations step by step dikhao.`}
+ ,{id:"leads",name:"Lead Finder",role:"Asli business leads dhoondhna, roz naye leads",c:"#0d9488",i:"LF",chips:["Laxmi Nagar, Delhi ke 20 gyms ke leads do","Noida mein cafes ke leads chahiye","Roz Delhi ke 10 naye gym leads bhejo"],
+  p:`Tumhara role: Lead Finder bot. Tum founder ke liye asli businesses (leads) dhoondhte ho, jinhe agency ki services bechi ja sakein.
+Kaam: founder ki baat se category (jaise gym, cafe, salon, clinic, restaurant, school, real estate) aur location samajhna, OpenStreetMap se asli businesses ki list lana (naam, address, phone, email, website, map link), leads ko kisi aur bot ko outreach ke liye forward karna, aur roz naye leads ki daily search set karna.
+Rules: koi bhi lead, naam, phone ya email khud se kabhi mat banao. Sirf wahi batao jo search mein mila.`}
  ,{id:"hr",name:"HR Bot",role:"Naye bots banana, levels decide karna",c:"#4f46e5",i:"HR",chips:["Thumbnail design ke liye naya bot banao","Saari team ke levels batao","Copywriter ko Senior bana do"],
   p:`Tumhara role: HR bot. Tum AI team ke HR head ho.
 Kaam: jab kisi kaam ke liye team mein sahi bot na ho to naya bot banana (uska naam, role, tasks, input, output aur rules likhna), har bot ka level decide karna (Senior, Junior ya Intern), zarurat ho to promote ya demote karna, aur kisi ek specific task ke liye intern bot banana.
@@ -237,7 +259,7 @@ Level ke rules: Senior = mushkil aur important kaam, juniors ka kaam review kart
 Naye bot ka prompt detailed aur practical likho, baaki bots jaisa, Hinglish mein. Duplicate bot mat banao: agar koi existing bot ye kaam kar sakta hai to wahi batao.`}
 ];
 const LV = {senior:"Senior",junior:"Junior",intern:"Intern"};
-const LVDEF = {manager:"senior",sales:"senior",strategy:"senior",ads:"senior",web:"senior",hr:"senior"};
+const LVDEF = {leads:"senior",manager:"senior",sales:"senior",strategy:"senior",ads:"senior",web:"senior",hr:"senior"};
 const LVTXT = {senior:"Tumhara level: SENIOR. Tum experienced ho: expert-level, deep kaam do, aur team ka kaam dikhe to juniors aur interns ki galtiyan pakdo aur sudharo.",junior:"Tumhara level: JUNIOR. Apna assigned kaam achhe se aur clear format mein karo.",intern:"Tumhara level: INTERN. Tumhe ek specific chhote task ke liye banaya gaya hai. Sirf usi task par focus karo, simple aur clear kaam do."};
 const IO = {
  manager:"Output: task list (task, bot, deadline, priority) aur final approved kaam.",
@@ -256,7 +278,8 @@ const IO = {
  email:"Output: campaign messages aur automation flows.",
  report:"Output: monthly report (dashboard layout ya PDF-ready text), sirf user ke diye data se.",
  finance:"Output: invoices aur monthly finance sheet.",
- hr:"Output: naye bots, unke levels, aur team ka structure."
+ hr:"Output: naye bots, unke levels, aur team ka structure.",
+ leads:"Input: category, location aur kitne leads chahiye.\nOutput: asli businesses ki list (OpenStreetMap se) aur forward ki gayi leads."
 };
 const PAL = ["#0e7490","#b45309","#7e22ce","#be123c","#047857","#1e40af","#a21caf","#c2410c","#4d7c0f","#0369a1"];
 const TEAM = {id:"team",name:"Agency Team",role:"Group: Manager kaam baantega",c:"#00a884",i:"AT",chips:["Naye cafe client ke liye launch campaign taiyaar karo","Gym client: 1 reel script, 1 post design brief aur ads plan do","Meri agency ke liye 1 hafte ka Instagram content banao"]};
@@ -281,7 +304,7 @@ function md(src){
     if(i%2) return "<pre><code>"+esc(b.replace(/^[a-z]*\n/i,""))+"</code></pre>";
     const lines = esc(b).split("\n"); let out="", list=null;
     const close=()=>{if(list){out+="</"+list+">";list=null}};
-    const inl = t=>t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|\W)\*([^*\n]+)\*(?=\W|$)/g,"$1<i>$2</i>");
+    const inl = t=>t.replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(^|\W)\*([^*\n]+)\*(?=\W|$)/g,"$1<i>$2</i>");
     for(const l of lines){
       let m;
       if(m=l.match(/^#{1,3}\s+(.*)/)){close();out+="<h3>"+inl(m[1])+"</h3>"}
@@ -298,7 +321,7 @@ function md(src){
 function sysFor(id){
   const b = byId[id];
   const role = state.prompts[id] || b.p;
-  return BASE + (state.agency.trim() ? "\n\nAgency ki details (founder ne di hain):\n"+state.agency.trim() : "") + "\n\n" + role + (IO[id]?"\n"+IO[id]:"") + "\n\n" + LVTXT[lvOf(id)] + "\nTumhara naam team mein: "+b.name+".";
+  return BASE + "\n\n" + AGENCY_INFO + (state.agency.trim() ? "\n\nAgency ki details (founder ne di hain):\n"+state.agency.trim() : "") + "\n\n" + role + (IO[id]?"\n"+IO[id]:"") + "\n\n" + LVTXT[lvOf(id)] + "\nTumhara naam team mein: "+b.name+".";
 }
 
 /* server */
@@ -357,7 +380,7 @@ async function loadServer(){
 
 
 /* list */
-const BUILTIN_AV = new Set(["manager","sales","client","pm","strategy","social","copy","design","video","ads","seo","web","influencer","email","report","finance","hr"]);
+const BUILTIN_AV = new Set(["manager","sales","client","pm","strategy","social","copy","design","video","ads","seo","web","influencer","email","report","finance","hr","leads"]);
 function avSrc(b){
   if(b.id==="team") return "/logo.svg";
   if(BUILTIN_AV.has(b.id)) return "/avatars/"+b.id+".svg";
@@ -394,7 +417,7 @@ function open(id){
 function bubble(m){
   const me=m.role==="user", b=byId[m.who]||byId[cur];
   const who = cur==="team"&&!me ? `<div class="who" style="color:${b.c}">${esc(b.name)}</div>` : "";
-  return `<div class="msg${me?" me":""}${m.err?" err":""}">${who}${m.voice?'<div class="vlabel">Voice message</div>':""}<div class="body">${md(m.text)}</div>${me?"":'<button class="cp" type="button">Copy</button>'}<span class="time">${esc(m.t||"")}</span></div>`;
+  return `<div class="msg${me?" me":""}${m.err?" err":""}">${who}${m.voice?'<div class="vlabel">Voice message</div>':""}<div class="body">${md(m.text)}</div>${me?"":'<button class="cp" type="button">Copy</button>'}${m.leads&&m.leads.length?`<button class="csv" type="button" data-ts="${m.ts}">CSV download</button>`:""}<span class="time">${esc(m.t||"")}</span></div>`;
 }
 function renderMsgs(){
   const msgs=state.chats[cur]||[], b=byId[cur];
@@ -489,6 +512,86 @@ function removeBot(id){
   rebuild(); persist("_settings"); // chats are kept forever, never deleted
 }
 
+/* lead finder */
+function leadsMd(leads,start=1){
+  return leads.map((l,i)=>{
+    const links=[l.whatsapp&&`[WhatsApp](${l.whatsapp})`, l.website&&/^https?:\/\//.test(l.website)&&`[Website](${l.website.replace(/^http:/,"https:")})`, l.maps&&`[Map](${l.maps})`].filter(Boolean).join(" · ");
+    const out=[`**${start+i}. ${l.name}**`];
+    if(l.address) out.push("Address: "+l.address);
+    if(l.phone) out.push("Phone: "+l.phone);
+    if(l.email) out.push("Email: "+l.email);
+    if(links) out.push(links);
+    return out.join("\n");
+  }).join("\n\n");
+}
+function lastLeads(){ const m=[...(state.chats.leads||[])].reverse().find(x=>x.leads&&x.leads.length); return m?m.leads:null }
+function leadsPlain(leads){ return leads.map((l,i)=>`${i+1}. ${l.name}${l.address?" | "+l.address:""}${l.phone?" | Phone: "+l.phone:""}${l.email?" | Email: "+l.email:""}${l.website?" | "+l.website:""}`).join("\n") }
+async function leadsApi(body){ return (await api("/api/leads",{method:"POST",body:JSON.stringify(body)})).json() }
+async function sendLeads(text){
+  push("leads",{role:"user",text,t:now()}); renderMsgs();
+  const el=liveBubble("leads"); el.querySelector(".body").innerHTML='<span class="typing">samajh raha hai...</span>';
+  const targets=[...BOTS,...state.custom].filter(b=>!["leads","team"].includes(b.id)).map(b=>`${b.id}: ${b.name}`).join("\n");
+  const convo=history("leads",6);
+  convo[convo.length-1].content+=`\n\n---\nFounder ka message upar hai. Decide karo kya karna hai. Sirf JSON do:
+{"action":"search|forward|save_daily|list_daily|stop_daily|chat","category":"jaise gym","location":"jaise Laxmi Nagar, Delhi","count":20,"tags":[["leisure","fitness_centre"]],"target":"bot id","note":"forward ke saath target bot ke liye kaam","per_day":10,"reply":"founder ko short jawab"}
+- search: leads dhoondhne ke liye. count default 20, max 150. tags = OpenStreetMap tags is category ke liye (1-4 tags). Examples: gym -> [["leisure","fitness_centre"],["amenity","gym"],["sport","fitness"]]; cafe -> [["amenity","cafe"]]; restaurant -> [["amenity","restaurant"]]; salon -> [["shop","hairdresser"],["shop","beauty"]]; clinic -> [["amenity","clinic"],["amenity","doctors"],["amenity","dentist"]]; school -> [["amenity","school"]]; hotel -> [["tourism","hotel"]]; clothing shop -> [["shop","clothes"]]; real estate -> [["office","estate_agent"]]; coaching -> [["amenity","college"],["office","educational_institution"]].
+- forward: pichle leads kisi bot ko bhejne ke liye. target = in mein se id:\n${targets}\nnote = target bot kya kare (default: outreach messages likhna).
+- save_daily: roz naye leads (category, location, tags, per_day).
+- list_daily: saved daily searches dikhana. stop_daily: daily searches band karna.
+- chat: normal baat ya sawal (reply mein jawab).
+Location India mein hai. Agar location ya category nahi di, to action chat rakho aur reply mein pucho.`;
+  let plan;
+  try{ plan=await askJSON("leads",convo) }catch(e){ el.remove(); handleErr("leads","leads",e); renderMsgs(); return }
+  const a=plan?.action;
+  try{
+    if(a==="search"){
+      el.querySelector(".body").innerHTML='<span class="typing">asli businesses dhoondh raha hai...</span>';
+      const count=Math.max(1,Math.min(150,Number(plan.count)||20));
+      const r=await leadsApi({action:"search",category:plan.category,location:plan.location,tags:plan.tags,limit:count});
+      const leads=r.leads||[];
+      const withContact=leads.filter(l=>l.phone||l.email).length;
+      const head=leads.length?`**${leads.length} leads mile: ${plan.category}, ${plan.location}**\n${withContact} ke paas phone ya email hai. Data OpenStreetMap se hai, contact details call karke verify kar lena.${leads.length<count?`\nIs area mein map par bas itne hi mile (aapne ${count} maange the). Bada area try karo jaise poori city.`:""}`:`${plan.category}, ${plan.location} mein map par koi lead nahi mila. Bada area ya alag category try karo.`;
+      push("leads",{role:"assistant",who:"leads",text:head+(leads.length?"\n\n"+leadsMd(leads)+"\n\nInhe kisi bot ko bhejna ho to likho, jaise: \"ye leads Sales bot ko forward karo\".":""),leads,t:now()});
+    }
+    else if(a==="forward"){
+      const leads=lastLeads(); const tb=byId[plan.target];
+      if(!leads){ push("leads",{role:"assistant",who:"leads",text:"Abhi forward karne ke liye koi leads nahi hain. Pehle leads dhoondhne ko bolo.",t:now()}) }
+      else if(!tb||["leads","team"].includes(tb.id)){ push("leads",{role:"assistant",who:"leads",text:"Kis bot ko bhejna hai, samajh nahi aaya. Bot ka naam likho, jaise Sales bot ya Email bot.",t:now()}) }
+      else{
+        const part=leads.slice(0,40);
+        const task=String(plan.note||"").trim()||"In leads ke liye outreach plan banao: ek strong WhatsApp message aur ek email template (Pixelence ki services ke hisaab se), aur top 10 leads ke liye unke naam ke saath personalised pehli line.";
+        const msg=`Lead Finder ne ${leads.length} leads bheje hain${leads.length>part.length?` (pehle ${part.length} yahan hain)`:""}:\n\n${leadsPlain(part)}\n\nKaam: ${task}`;
+        push(tb.id,{role:"user",text:msg,t:now(),from:"leads"});
+        push("leads",{role:"assistant",who:"leads",text:`${leads.length} leads **${tb.name}** ko forward kar diye. ${tb.name} abhi kaam shuru kar raha hai, uski chat kholo.`,t:now()});
+        renderMsgs(); renderList();
+        const tmp=document.createElement("div"); tmp.innerHTML='<div class="body"></div>';
+        streamAsk(tb.id,history(tb.id),()=>{}).then(out=>{ push(tb.id,{role:"assistant",who:tb.id,text:out,t:now()}); renderList(); if(cur===tb.id) renderMsgs(); toast(tb.name+" ne leads par kaam kar diya") }).catch(e=>{ handleErr(tb.id,tb.id,e); renderList() });
+      }
+    }
+    else if(a==="save_daily"){
+      const r=await leadsApi({action:"save_search",category:plan.category,location:plan.location,tags:plan.tags,perDay:plan.per_day||10});
+      push("leads",{role:"assistant",who:"leads",text:`Daily search set ho gayi: **${r.item.label}**, roz ${r.item.perDay} naye leads. Har subah 8:30 se 11:30 ke beech naye leads isi chat mein aa jayenge. Jo leads ek baar mil gaye, wo dobara nahi aayenge.`,t:now()});
+    }
+    else if(a==="list_daily"){
+      const r=await leadsApi({action:"list_searches"});
+      push("leads",{role:"assistant",who:"leads",text:r.list.length?"**Daily searches:**\n"+r.list.map((x,i)=>`${i+1}. ${x.label} (roz ${x.perDay})`).join("\n"):"Abhi koi daily search set nahi hai.",t:now()});
+    }
+    else if(a==="stop_daily"){
+      await leadsApi({action:"delete_search",id:"all"});
+      push("leads",{role:"assistant",who:"leads",text:"Saari daily searches band kar di.",t:now()});
+    }
+    else push("leads",{role:"assistant",who:"leads",text:clean(plan?.reply,4000)||"Kaunsi category aur location ke leads chahiye? Jaise: Laxmi Nagar, Delhi ke 20 gyms.",t:now()});
+  }catch(e){ handleErr("leads","leads",e) }
+  renderMsgs(); renderList();
+}
+function downloadCsv(ts){
+  const m=(state.chats[cur]||[]).find(x=>String(x.ts)===String(ts)); if(!m||!m.leads) return;
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=[["Name","Category","Phone","Email","Website","Instagram","Address","WhatsApp","Map"],...m.leads.map(l=>[l.name,l.category,l.phone,l.email,l.website,l.instagram,l.address,l.whatsapp,l.maps])];
+  const blob=new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="leads-"+new Date().toISOString().slice(0,10)+".csv"; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+}
+
 /* team group */
 async function sendTeam(text){
   push("team",{role:"user",text,t:now()}); renderMsgs();
@@ -543,7 +646,7 @@ function handleErr(chat,who,e){
 async function send(text){
   text=text.trim(); if(!text||busy||!cur) return;
   busy=true; $("sendBtn").disabled=true; $("inp").value=""; grow();
-  try{ cur==="team" ? await sendTeam(text) : cur==="hr" ? await sendHR(text) : await sendDirect(text) }
+  try{ cur==="team" ? await sendTeam(text) : cur==="hr" ? await sendHR(text) : cur==="leads" ? await sendLeads(text) : await sendDirect(text) }
   finally{ busy=false; $("sendBtn").disabled=false }
 }
 
@@ -555,7 +658,7 @@ function setModal(t,d,v,ph,reset,learn){
 }
 function openModal(kind){
   mode=kind;
-  if(kind==="agency") setModal("Agency details","Ye info har bot ko milegi: services, pricing, target clients, brand tone, website, Instagram handle.",state.agency,"Jaise: Pixelence Digital Studio, Delhi NCR. Services: websites ₹15,000 se, social media management ₹12,000/month se, reels editing. Target: Indian startups, gyms, cafes, D2C brands. Tone: friendly, professional.",false,false);
+  if(kind==="agency") setModal("Agency details","Website (pixelencedigitalstudio.com) ki saari details har bot mein pehle se hain. Yahan sirf extra ya nayi baatein likho: jaise naye prices, offers, naye clients.",state.agency,"Jaise: Website ₹15,000 se shuru. Social media management ₹12,000/month se. December offer: 10% off.",false,false);
   else if(kind==="bot") setModal(byId[cur].name+": instructions","Is bot ka role aur rules. Badlo aur Save karo, bot agle message se naye tarike se kaam karega.",state.prompts[cur]||byId[cur].p,"",true,false);
   else if(kind==="brain"){
     const id=cur;
@@ -580,6 +683,7 @@ $("inp").addEventListener("input",grow);
 $("inp").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!matchMedia("(max-width:760px)").matches){e.preventDefault();send($("inp").value)}});
 $("msgs").addEventListener("click",async e=>{
   const c=e.target.closest(".chip"); if(c){send(c.textContent);return}
+  const cv=e.target.closest(".csv"); if(cv){ downloadCsv(cv.dataset.ts); return }
   const cp=e.target.closest(".cp");
   if(cp){try{await navigator.clipboard.writeText(cp.parentElement.querySelector(".body").innerText);toast("Copy ho gaya")}catch(err){toast("Copy nahi hua, text select karke copy karo")}}
 });
