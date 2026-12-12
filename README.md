@@ -31,7 +31,7 @@ Chats aur brains server par save hote hain, isliye phone aur laptop par same dik
 | Variable | Kya hai |
 |---|---|
 | LLM_API_KEY | Groq ya kisi bhi OpenAI-compatible API ki key (zaroori) |
-| LLM_MODEL | Model ka naam. Default: llama-3.3-70b-versatile |
+| LLM_MODEL | (Optional) Model ka naam. Na do to app Groq ki live list se sabse achha model khud chunta hai |
 | LLM_BASE_URL | API ka address. Default: https://api.groq.com/openai/v1 |
 
 Model badalna ho (jaise OpenRouter par Qwen ya DeepSeek), sirf LLM_BASE_URL, LLM_MODEL aur LLM_API_KEY badlo aur dobara deploy karo.

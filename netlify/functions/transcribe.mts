@@ -1,6 +1,5 @@
 import type { Config } from "@netlify/functions";
-import { env } from "../lib/common.mts";
-import { llmConf, llmError } from "../lib/llm.mts";
+import { llmConf, llmError, pickModel } from "../lib/llm.mts";
 
 // Voice message -> text, with Whisper on Groq (same API key as the bots).
 export default async (req: Request) => {
@@ -13,7 +12,7 @@ export default async (req: Request) => {
   const ext = /mp4|m4a|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : /mpeg|mp3/.test(type) ? "mp3" : /wav/.test(type) ? "wav" : "webm";
   const fd = new FormData();
   fd.append("file", new Blob([buf], { type }), "voice." + ext);
-  fd.append("model", env("LLM_STT_MODEL") || "whisper-large-v3-turbo");
+  fd.append("model", await pickModel("stt"));
   fd.append("response_format", "json");
   fd.append("prompt", "Hinglish baatcheet: Hindi aur English mix. Agency, Instagram, reels, clients, website, ads.");
   const r = await fetch(base + "/audio/transcriptions", { method: "POST", headers: { authorization: "Bearer " + key }, body: fd });
