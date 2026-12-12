@@ -626,7 +626,7 @@ $("msave").addEventListener("click",async()=>{
 
 /* boot */
 loadLocal(); renderList();
-if(!PASS) showLogin(); else loadServer().catch(e=>{ if(e.code!=="auth") toast("Offline: purani chats dikha raha hoon") });
+loadServer().catch(e=>{ if(e.code!=="auth") toast("Offline: purani chats dikha raha hoon") });
 if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});
 }
 </script>

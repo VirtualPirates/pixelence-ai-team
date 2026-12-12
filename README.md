@@ -11,13 +11,12 @@ WhatsApp jaisa app jisme 17 AI bots hain. Har bot ka apna brain hai, jo roz raat
 npm install
 npx netlify login
 npx netlify link        # list mein se "pixelence-ai-team" chuno
-npx netlify env:set APP_PASSWORD "lotus-rocket-1439"
 npx netlify env:set LLM_API_KEY "yahan-apni-groq-key"
 npx netlify deploy --build --prod
 ```
 
 3. App kholo: https://pixelence-ai-team.netlify.app
-   Password: lotus-rocket-1439 (APP_PASSWORD badal kar apna bhi rakh sakte ho)
+   Koi password nahi hai: link wala koi bhi app khol sakta hai.
 
 ## Phone aur laptop par install
 
@@ -31,7 +30,6 @@ Chats aur brains server par save hote hain, isliye phone aur laptop par same dik
 
 | Variable | Kya hai |
 |---|---|
-| APP_PASSWORD | App ka password (zaroori) |
 | LLM_API_KEY | Groq ya kisi bhi OpenAI-compatible API ki key (zaroori) |
 | LLM_MODEL | Model ka naam. Default: llama-3.3-70b-versatile |
 | LLM_BASE_URL | API ka address. Default: https://api.groq.com/openai/v1 |

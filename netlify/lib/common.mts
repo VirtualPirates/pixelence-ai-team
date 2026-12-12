@@ -6,10 +6,8 @@ export const env = (k: string): string | undefined => {
   try { return (globalThis as any).Netlify?.env?.get(k) ?? process.env[k]; } catch { return process.env[k]; }
 };
 
-export const authed = (req: Request) => {
-  const p = env("APP_PASSWORD");
-  return !!p && req.headers.get("x-pass") === p;
-};
+// Password removed on request: the app is open to anyone with the link.
+export const authed = (_req: Request) => true;
 
 export const okId = (s: unknown): s is string => typeof s === "string" && /^[a-z0-9]{1,24}$/.test(s);
 
