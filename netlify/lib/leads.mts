@@ -1,7 +1,7 @@
 import { store } from "./common.mts";
 
 const UA = "PixelenceCrew/1.0 (lead finder; contact: utkarsh.trakoraaiindia@gmail.com)";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"];
 
 export type Lead = {
   id: string; name: string; category: string; phone: string; email: string; website: string;
@@ -42,16 +42,20 @@ export async function searchLeads(opts: { location: string; tags: [string, strin
   const g = await geocode(opts.location);
   const { pre, f } = areaFilter(g);
   const body = tags.map(([k, v]) => `nwr["${k}"="${v}"]${f};`).join("\n");
-  const q = `[out:json][timeout:25];${pre}(\n${body}\n);out center tags 600;`;
+  const q = `[out:json][timeout:25];${pre}(\n${body}\n);out center 600;`;
   let j: any = null, lastErr = "";
   for (const url of OVERPASS) {
     try {
-      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) });
-      if (r.ok) { j = await r.json(); break; }
-      lastErr = "status " + r.status;
+      const r = await fetch(url, { method: "POST", headers: { "user-agent": UA, "content-type": "application/x-www-form-urlencoded", accept: "application/json" }, body: "data=" + encodeURIComponent(q) });
+      const txt = await r.text();
+      if (r.ok && txt.trim().startsWith("{")) { j = JSON.parse(txt); break; }
+      // Overpass sends an HTML/XML page on errors: pull out the readable message
+      const msg = (txt.match(/<strong[^>]*>Error<\/strong>:?([\s\S]*?)<\/p>/i)?.[1] || txt.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim().slice(0, 160);
+      lastErr = `status ${r.status}: ${msg}`;
+      console.log("overpass", url, lastErr);
     } catch (e: any) { lastErr = e.message; }
   }
-  if (!j) throw new Error("Map data server abhi busy hai (" + lastErr + "). 1-2 minute baad try karo.");
+  if (!j) throw new Error("Map data abhi nahi mila. Thodi der baad try karo. (Detail: " + lastErr + ")");
   const seen = new Set<string>();
   const leads: Lead[] = [];
   for (const el of j.elements || []) {
