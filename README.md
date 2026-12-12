@@ -1,4 +1,4 @@
-# Pixelence AI Team
+# Pixelence Crew
 
 WhatsApp jaisa app jisme 17 AI bots hain. Har bot ka apna brain hai, jo roz raat 1:30 se 3:30 AM ke beech chats se apne aap update hota hai. AI model Groq par chalta hai (open-source Llama), Claude se iska koi lena dena nahi.
 

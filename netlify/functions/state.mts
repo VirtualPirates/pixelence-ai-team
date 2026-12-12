@@ -23,8 +23,7 @@ export default async (req: Request) => {
       custom: Array.isArray(data?.custom) ? data.custom.slice(0, 60) : [], levels: data?.levels || {},
     });
   } else if (okId(key)) {
-    if (data?.delete) { await s.delete("chat-" + key); await s.delete("brain-" + key); }
-    else await s.setJSON("chat-" + key, { msgs: Array.isArray(data?.msgs) ? data.msgs.slice(-80) : [] });
+    await s.setJSON("chat-" + key, { msgs: Array.isArray(data?.msgs) ? data.msgs : [] });
   } else return Response.json({ error: "bad key" }, { status: 400 });
   return Response.json({ ok: true });
 };

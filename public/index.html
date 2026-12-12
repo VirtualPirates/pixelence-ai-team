@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pixelence AI Team</title>
+<title>Pixelence Crew</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
 <meta name="theme-color" content="#008069">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pixelence Crew">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +32,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .sidehead{background:var(--head);padding:12px 16px;display:flex;align-items:center;gap:10px;min-height:60px}
 .sidehead h1{font-size:19px;margin:0;flex:1;line-height:1.1}
 .sidehead small{display:block;font-size:12px;color:var(--mute);font-weight:400}
-.logo{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.logo{width:42px;height:42px;border-radius:11px;flex:none}
 .search{padding:8px 12px;border-bottom:1px solid var(--line)}
 .search input{width:100%;border:0;background:var(--head);border-radius:8px;padding:9px 14px;font-size:16px}
 .list{overflow-y:auto;flex:1}
@@ -48,8 +51,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 <div class="app" id="app">
 <aside class="side" id="side">
   <div class="sidehead">
-    <div class="logo">P</div>
-    <h1>Pixelence AI Team<small id="count">17 bots, 1 team group</small></h1>
+    <img class="logo" src="/logo.svg" alt="Pixelence Crew logo">
+    <h1>Pixelence Crew<small id="count">17 bots, 1 team group</small></h1>
     <button class="iconbtn" id="agencyBtn" title="Agency details" aria-label="Agency details"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7zm7.43-2.53c.04-.32.07-.64.07-.97s-.03-.66-.07-1l2.11-1.63-2-3.46-2.49 1a7.3 7.3 0 0 0-1.69-.98L14.97 3h-4l-.38 2.65c-.61.25-1.17.58-1.69.98l-2.49-1-2 3.46L6.52 11c-.04.34-.07.67-.07 1s.03.65.07.97l-2.11 1.66 2 3.46 2.49-1.01c.52.4 1.08.73 1.69.98l.38 2.65h4l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1.01 2-3.46-2.1-1.66z"/></svg></button>
   </div>
   <div class="search"><input id="q" type="search" placeholder="Search bots" aria-label="Search bots"></div>
@@ -88,6 +91,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .comp textarea{flex:1;resize:none;border:0;border-radius:8px;background:var(--panel);padding:10px 14px;font-size:16px;max-height:160px;min-height:44px;line-height:1.4}
 .send{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex:none}
 .send:disabled{opacity:.5}
+.mic{background:var(--panel);color:var(--green)}.mic svg{fill:var(--green)}
+.mic.rec{background:#dc2626;animation:pulse 1.2s infinite}.mic.rec svg{fill:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(220,38,38,.25)}}
+.vlabel{font-size:12px;color:var(--mute);margin-bottom:2px}
 .send svg{width:22px;height:22px;fill:#fff}
 .welcome{margin:auto;text-align:center;max-width:560px;padding:24px;position:relative}
 .welcome h2{font-size:34px;line-height:1.05;margin:0 0 10px}
@@ -108,13 +115,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
     <button class="iconbtn" id="brainBtn" title="Bot ka brain" aria-label="Bot ka brain"><svg viewBox="0 0 24 24"><path d="M9 2a3 3 0 0 0-3 3 3 3 0 0 0-3 3c0 1 .5 1.9 1.2 2.4A3.5 3.5 0 0 0 6 16.5 3 3 0 0 0 9 22a3 3 0 0 0 2-.8V2.8A3 3 0 0 0 9 2zm6 0a3 3 0 0 0-2 .8v18.4a3 3 0 0 0 2 .8 3 3 0 0 0 3-5.5 3.5 3.5 0 0 0 1.8-6.1A3 3 0 0 0 21 8a3 3 0 0 0-3-3 3 3 0 0 0-3-3z"/></svg></button>
     <button class="iconbtn" id="promptBtn" title="Bot instructions" aria-label="Bot instructions"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></svg></button>
     <button class="iconbtn" id="delBtn" title="Bot ko hatao" aria-label="Bot ko hatao" hidden><svg viewBox="0 0 24 24"><path d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z" transform="rotate(0)"/></svg></button>
-    <button class="iconbtn" id="clearBtn" title="Clear chat" aria-label="Clear chat"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6zM19 4h-3.5l-1-1h-5l-1 1H5v2h14z"/></svg></button>
   </div>
   <div class="msgs" id="msgs">
-    <div class="welcome"><h2>Aapki AI agency team</h2><p>Left side se kisi bhi bot ko chuno aur seedha kaam bolo. Bade kaam ke liye "Agency Team" group mein likho: Manager bot kaam baant dega aur baaki bots apna hissa karke denge.</p></div>
+    <div class="welcome"><img src="/logo.svg" alt="" width="88" height="88" style="border-radius:22px;margin-bottom:12px"><h2>Pixelence Crew</h2><p>Aapki AI agency team. Left side se kisi bhi bot ko chuno aur likh kar ya mic dabakar bolkar kaam do. Bade kaam ke liye "Agency Team" group mein likho: Manager bot kaam baant dega aur baaki bots apna hissa karke denge.</p></div>
   </div>
   <form class="comp" id="comp" hidden>
-    <textarea id="inp" rows="1" placeholder="Message likho" aria-label="Message"></textarea>
+    <textarea id="inp" rows="1" placeholder="Message likho ya mic dabake bolo" aria-label="Message"></textarea>
+    <button class="send mic" id="micBtn" type="button" aria-label="Voice message"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12z"/></svg></button>
     <button class="send" id="sendBtn" type="submit" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
   </form>
 </main>
@@ -255,7 +262,7 @@ const TEAM = {id:"team",name:"Agency Team",role:"Group: Manager kaam baantega",c
 let ALL = [], byId = {};
 function rebuild(){ALL=[TEAM,...BOTS,...state.custom];byId=Object.fromEntries(ALL.map(b=>[b.id,b]))}
 const lvOf = id=>state.levels[id]||byId[id]?.lv||LVDEF[id]||"junior";
-const CAP = 80;
+
 
 let state = {chats:{}, prompts:{}, agency:"", custom:[], levels:{}};
 let cur = null, busy = false, mode = null;
@@ -334,7 +341,7 @@ function persist(key, extra){
   saveLocal();
   clearTimeout(pending[key]);
   pending[key]=setTimeout(()=>{
-    const data = extra || (key==="_settings" ? {prompts:state.prompts,agency:state.agency,custom:state.custom,levels:state.levels} : {msgs:(state.chats[key]||[]).slice(-CAP)});
+    const data = extra || (key==="_settings" ? {prompts:state.prompts,agency:state.agency,custom:state.custom,levels:state.levels} : {msgs:state.chats[key]||[]});
     api("/api/state",{method:"POST",body:JSON.stringify({key,data})}).catch(()=>toast("Save nahi hua, internet check karo"));
   },extra?0:500);
 }
@@ -379,7 +386,7 @@ function open(id){
 function bubble(m){
   const me=m.role==="user", b=byId[m.who]||byId[cur];
   const who = cur==="team"&&!me ? `<div class="who" style="color:${b.c}">${esc(b.name)}</div>` : "";
-  return `<div class="msg${me?" me":""}${m.err?" err":""}">${who}<div class="body">${md(m.text)}</div>${me?"":'<button class="cp" type="button">Copy</button>'}<span class="time">${esc(m.t||"")}</span></div>`;
+  return `<div class="msg${me?" me":""}${m.err?" err":""}">${who}${m.voice?'<div class="vlabel">Voice message</div>':""}<div class="body">${md(m.text)}</div>${me?"":'<button class="cp" type="button">Copy</button>'}<span class="time">${esc(m.t||"")}</span></div>`;
 }
 function renderMsgs(){
   const msgs=state.chats[cur]||[], b=byId[cur];
@@ -387,11 +394,12 @@ function renderMsgs(){
     $("msgs").innerHTML=`<div class="empty"><div class="av" style="background:${b.c}">${esc(b.i)}</div><h2>${esc(b.name)}</h2><p>${cur==="team"?"Yahan bada kaam likho. Manager bot use tasks mein todega aur sahi bots apna kaam karke denge.":esc(b.role)+". Neeche se koi idea chuno ya apna kaam likho."}</p><div class="chips">${b.chips.map(c=>`<button class="chip" type="button">${esc(c)}</button>`).join("")}</div></div>`;
     return;
   }
-  $("msgs").innerHTML=`<div class="day">Har bot roz raat 2 baje in chats se seekhta hai</div>`+msgs.map(bubble).join("");
+  $("msgs").innerHTML=`<div class="day">Saari chats hamesha save rehti hain. Har bot roz raat inse seekhta hai.</div>`+msgs.map(bubble).join("");
   scroll();
 }
 const scroll=()=>{const e=$("msgs");e.scrollTop=e.scrollHeight};
-function push(chat,m){m.ts=Date.now();(state.chats[chat] ||= []).push(m); if(state.chats[chat].length>CAP) state.chats[chat]=state.chats[chat].slice(-CAP); persist(chat)}
+let voiceNext=false;
+function push(chat,m){m.ts=Date.now(); if(m.role==="user"&&voiceNext){m.voice=true;voiceNext=false} (state.chats[chat] ||= []).push(m); persist(chat)}
 
 function liveBubble(who){
   const div=document.createElement("div"); const b=byId[who];
@@ -469,8 +477,8 @@ Normal sawal ho to actions khali rakho. Ek baar mein zyada se zyada 5 actions.`;
   renderMsgs(); renderList();
 }
 function removeBot(id){
-  state.custom=state.custom.filter(b=>b.id!==id); delete state.levels[id]; delete state.chats[id]; delete state.prompts[id];
-  rebuild(); persist("_settings"); persist(id,{delete:true});
+  state.custom=state.custom.filter(b=>b.id!==id); delete state.levels[id]; delete state.prompts[id];
+  rebuild(); persist("_settings"); // chats are kept forever, never deleted
 }
 
 /* team group */
@@ -568,11 +576,6 @@ $("msgs").addEventListener("click",async e=>{
   if(cp){try{await navigator.clipboard.writeText(cp.parentElement.querySelector(".body").innerText);toast("Copy ho gaya")}catch(err){toast("Copy nahi hua, text select karke copy karo")}}
 });
 let clr=null, del=null;
-$("clearBtn").addEventListener("click",()=>{
-  if(busy) return;
-  if(clr!==cur){clr=cur;toast("Chat clear karne ke liye dobara dabao");setTimeout(()=>clr=null,2500);return}
-  clr=null; state.chats[cur]=[]; persist(cur); renderMsgs(); renderList(); toast("Chat clear ho gayi");
-});
 $("delBtn").addEventListener("click",()=>{
   const b=byId[cur]; if(busy||!b?.custom) return;
   if(del!==cur){del=cur;toast("Bot hatane ke liye dobara dabao");setTimeout(()=>del=null,2500);return}
@@ -603,6 +606,48 @@ $("msave").addEventListener("click",async()=>{
   else if(mode==="brain"){ try{ await api("/api/brain",{method:"POST",body:JSON.stringify({bot:cur,brain:v})}) }catch(e){ toast(e.message||"Save nahi hua"); return } }
   closeModal(); toast("Save ho gaya");
 });
+
+/* voice messages */
+let rec=null, recChunks=[], recTimer=null, recStart=0;
+function setRecUI(on){ $("micBtn").classList.toggle("rec",on); $("inp").disabled=on; if(!on) $("inp").placeholder="Message likho ya mic dabake bolo" }
+async function toggleRec(){
+  if(rec){ rec.stop(); return }
+  if(busy||!cur) return;
+  if(!navigator.mediaDevices?.getUserMedia||typeof MediaRecorder==="undefined"){ toast("Is browser mein voice recording support nahi hai"); return }
+  let stream;
+  try{ stream=await navigator.mediaDevices.getUserMedia({audio:true}) }
+  catch(e){ toast("Mic ki permission do (browser settings mein)"); return }
+  const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}})||"";
+  const r=new MediaRecorder(stream,type?{mimeType:type}:{}); rec=r; recChunks=[];
+  r.ondataavailable=e=>{ if(e.data&&e.data.size) recChunks.push(e.data) };
+  r.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop()); clearInterval(recTimer);
+    const blob=new Blob(recChunks,{type:r.mimeType||type||"audio/webm"});
+    rec=null; setRecUI(false);
+    if(blob.size<1500){ toast("Recording bahut chhoti thi"); return }
+    await sendVoice(blob);
+  };
+  r.start(); recStart=Date.now(); setRecUI(true);
+  recTimer=setInterval(()=>{
+    const sec=Math.floor((Date.now()-recStart)/1000);
+    $("inp").placeholder="Recording "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" · rokne ke liye mic dabao";
+    if(sec>=300&&rec) rec.stop();
+  },250);
+}
+async function sendVoice(blob){
+  busy=true; $("sendBtn").disabled=true; $("micBtn").disabled=true; $("inp").placeholder="Voice ko text mein badal raha hai...";
+  let text="";
+  try{
+    const r=await fetch("/api/transcribe",{method:"POST",headers:{"content-type":blob.type||"audio/webm"},body:blob});
+    const v=await r.json().catch(()=>({}));
+    if(!r.ok) throw {message:v.error||"Voice samajh nahi aaya, dobara try karo"};
+    text=String(v.text||"").trim();
+    if(!text) toast("Kuch sunai nahi diya, dobara bolo");
+  }catch(e){ toast(e.message||"Voice error") }
+  busy=false; $("sendBtn").disabled=false; $("micBtn").disabled=false; $("inp").placeholder="Message likho ya mic dabake bolo";
+  if(text){ voiceNext=true; await send(text) }
+}
+$("micBtn").addEventListener("click",toggleRec);
 
 /* boot */
 loadLocal(); renderList();
