@@ -742,7 +742,7 @@ async function toggleRec(){
   r.start(); recStart=Date.now(); setRecUI(true);
   recTimer=setInterval(()=>{
     const sec=Math.floor((Date.now()-recStart)/1000);
-    $("inp").placeholder="Recording "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+" · rokne ke liye mic dabao";
+    $("inp").placeholder="Recording "+Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0")+"... (roko: mic)";
     if(sec>=300&&rec) rec.stop();
   },250);
 }
